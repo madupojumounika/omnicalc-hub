@@ -1,0 +1,3766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OmniCalc Hub | All-in-One Utility Calculator Suite</title>
+  <meta name="description" content="Free, responsive, client-side utility calculator hub. Precision tools for Freelance Hourly Rates, Fitness & Daily Macronutrients, and Savings Compound Interest.">
+  <meta name="keywords" content="freelance rate calculator, macro calculator, compound interest calculator, financial utility, tdee calculator, savings projection">
+  <meta name="author" content="OmniCalc Hub">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://omnicalchub.netlify.app/">
+
+  <!-- Open Graph Meta Tags -->
+  <meta property="og:title" content="OmniCalc Hub | All-in-One Precision Utility Suite">
+  <meta property="og:description" content="Instant client-side calculators for Freelancers, Athletes & Savers. Fast, zero-tracking, and beautifully responsive.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://omnicalchub.netlify.app/">
+  <meta property="og:site_name" content="OmniCalc Hub">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- =============================================================
+       GOOGLE ADSENSE INTEGRATION SCRIPT
+       Replace 'ca-pub-YOUR_ADSENSE_ID' with your verified AdSense Publisher ID
+  ============================================================== -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-YOUR_ADSENSE_ID" crossorigin="anonymous"></script>
+
+  <style>
+    /* -------------------------------------------------------------
+       CSS DESIGN SYSTEM & ROOT TOKENS
+    -------------------------------------------------------------- */
+    :root {
+      --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      
+      /* Dark Theme (Default) */
+      --bg-base: #07090e;
+      --bg-gradient-1: #0f172a;
+      --bg-gradient-2: #1e1b4b;
+      --bg-mesh-1: rgba(99, 102, 241, 0.15);
+      --bg-mesh-2: rgba(14, 165, 233, 0.12);
+      --bg-mesh-3: rgba(168, 85, 247, 0.1);
+      
+      --glass-surface: rgba(18, 24, 38, 0.74);
+      --glass-surface-hover: rgba(26, 34, 53, 0.88);
+      --glass-surface-alt: rgba(13, 18, 30, 0.68);
+      --glass-border: rgba(255, 255, 255, 0.08);
+      --glass-border-focus: rgba(99, 102, 241, 0.55);
+      --glass-inner-glow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.08);
+      --card-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6), 0 0 20px 0 rgba(0, 0, 0, 0.2);
+      
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      
+      --accent-indigo: #6366f1;
+      --accent-indigo-hover: #4f46e5;
+      --accent-cyan: #06b6d4;
+      --accent-emerald: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-rose: #f43f5e;
+      --accent-purple: #a855f7;
+      
+      --amazon-gold: #f59e0b;
+      --amazon-gold-hover: #d97706;
+      --upi-purple: #673ab7;
+      
+      --input-bg: rgba(10, 14, 23, 0.6);
+      --input-border: rgba(255, 255, 255, 0.1);
+      --input-text: #f8fafc;
+      --slider-track: rgba(255, 255, 255, 0.12);
+      
+      --ad-bg: rgba(15, 23, 42, 0.45);
+      --ad-border: rgba(255, 255, 255, 0.09);
+      --coffee-bg: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      --coffee-shadow: 0 10px 25px -5px rgba(245, 158, 11, 0.4);
+      --upi-btn-bg: linear-gradient(135deg, #6366f1 0%, #4f46e5 50%, #4338ca 100%);
+      --upi-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.45);
+      
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 28px;
+      --transition-smooth: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    [data-theme="light"] {
+      --bg-base: #f8fafc;
+      --bg-gradient-1: #e2e8f0;
+      --bg-gradient-2: #ede9fe;
+      --bg-mesh-1: rgba(99, 102, 241, 0.08);
+      --bg-mesh-2: rgba(14, 165, 233, 0.07);
+      --bg-mesh-3: rgba(168, 85, 247, 0.06);
+      
+      --glass-surface: rgba(255, 255, 255, 0.85);
+      --glass-surface-hover: rgba(255, 255, 255, 0.98);
+      --glass-surface-alt: rgba(248, 250, 252, 0.88);
+      --glass-border: rgba(226, 232, 240, 0.9);
+      --glass-border-focus: rgba(99, 102, 241, 0.6);
+      --glass-inner-glow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.9);
+      --card-shadow: 0 20px 40px -15px rgba(99, 102, 241, 0.09), 0 4px 12px 0 rgba(0, 0, 0, 0.03);
+      
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #94a3b8;
+      
+      --input-bg: rgba(241, 245, 249, 0.8);
+      --input-border: rgba(203, 213, 225, 0.9);
+      --input-text: #0f172a;
+      --slider-track: rgba(203, 213, 225, 0.8);
+      
+      --ad-bg: rgba(241, 245, 249, 0.7);
+      --ad-border: rgba(203, 213, 225, 0.75);
+    }
+
+    /* Reset & Base */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.5;
+      position: relative;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* Ambient Dynamic Mesh Background */
+    .bg-mesh-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .mesh-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.8;
+      animation: floatSlow 20s infinite alternate ease-in-out;
+    }
+
+    .mesh-blob-1 {
+      width: 550px;
+      height: 550px;
+      background: var(--bg-mesh-1);
+      top: -100px;
+      left: -150px;
+    }
+
+    .mesh-blob-2 {
+      width: 650px;
+      height: 650px;
+      background: var(--bg-mesh-2);
+      top: 40%;
+      right: -180px;
+      animation-delay: -7s;
+    }
+
+    .mesh-blob-3 {
+      width: 480px;
+      height: 480px;
+      background: var(--bg-mesh-3);
+      bottom: -100px;
+      left: 20%;
+      animation-delay: -12s;
+    }
+
+    @keyframes floatSlow {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(30px, 40px) scale(1.08); }
+      100% { transform: translate(-20px, 20px) scale(0.95); }
+    }
+
+    /* Layout Wrapper */
+    .app-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.85rem;
+    }
+
+    /* -------------------------------------------------------------
+       HEADER & NAVIGATION
+    -------------------------------------------------------------- */
+    header.hub-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      padding: 1.25rem 1.75rem;
+      background: var(--glass-surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--card-shadow);
+      border-radius: var(--radius-xl);
+    }
+
+    .brand-area {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #6366f1, #06b6d4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      box-shadow: 0 8px 16px -4px rgba(99, 102, 241, 0.5);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #f8fafc 0%, #cbd5e1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.2;
+    }
+
+    [data-theme="light"] .brand-text h1 {
+      background: linear-gradient(135deg, #0f172a 0%, #334155 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-text p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      height: 40px;
+      padding: 0 1rem;
+      border-radius: var(--radius-md);
+      background: var(--input-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      text-decoration: none;
+    }
+
+    .btn-icon:hover {
+      background: var(--glass-surface-hover);
+      border-color: var(--accent-indigo);
+      transform: translateY(-1px);
+    }
+
+    .btn-coffee {
+      background: var(--coffee-bg);
+      color: #ffffff !important;
+      border: none;
+      box-shadow: var(--coffee-shadow);
+      font-weight: 700;
+    }
+
+    .btn-coffee:hover {
+      filter: brightness(1.1);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px -5px rgba(245, 158, 11, 0.6);
+    }
+
+    /* -------------------------------------------------------------
+       GOOGLE ADSENSE COMPLIANT AD SLOTS
+    -------------------------------------------------------------- */
+    .ad-slot-wrapper {
+      background: var(--ad-bg);
+      border: 1px solid var(--ad-border);
+      border-radius: var(--radius-md);
+      padding: 0.6rem 0.85rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition-smooth);
+      width: 100%;
+    }
+
+    .ad-slot-wrapper:hover {
+      border-color: rgba(99, 102, 241, 0.3);
+    }
+
+    .ad-label-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 0.4rem;
+      padding: 0 0.25rem;
+    }
+
+    .ad-badge {
+      background: rgba(255, 255, 255, 0.06);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.6rem;
+    }
+
+    .ad-leaderboard-unit, .ad-mid-calc-unit {
+      min-height: 48px;
+      width: 100%;
+    }
+
+    .ad-mid-calc-unit {
+      margin-top: 1.5rem;
+    }
+
+    .ad-sidebar-unit {
+      min-height: 52px;
+      width: 100%;
+    }
+
+    .adsbygoogle {
+      display: block;
+      width: 100%;
+      text-align: center;
+    }
+
+    /* While ads are pending approval, show a clean, slim, elegant preview banner instead of an awkward blank hole */
+    .adsbygoogle:empty {
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-dim);
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+    }
+    .adsbygoogle:empty::after {
+      content: "⚡ Google AdSense Unit (Active upon verification)";
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      opacity: 0.75;
+      font-weight: 500;
+    }
+
+    /* -------------------------------------------------------------
+       TAB CONTROLS
+    -------------------------------------------------------------- */
+    .tab-nav-wrapper {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 0.25rem;
+    }
+
+    .tab-bar {
+      display: flex;
+      gap: 0.5rem;
+      padding: 0.4rem;
+      background: var(--glass-surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--card-shadow);
+      max-width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .tab-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.75rem 1.35rem;
+      background: transparent;
+      border: none;
+      border-radius: var(--radius-lg);
+      font-family: inherit;
+      font-size: 0.925rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      white-space: nowrap;
+    }
+
+    .tab-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke-width: 2.2;
+      transition: transform 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .tab-btn.active {
+      color: #ffffff;
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      box-shadow: 0 8px 20px -4px rgba(99, 102, 241, 0.5);
+    }
+
+    [data-theme="light"] .tab-btn.active {
+      color: #ffffff;
+    }
+
+    .tab-btn.active svg {
+      transform: scale(1.1);
+    }
+
+    /* -------------------------------------------------------------
+       MAIN GRID & PANELS
+    -------------------------------------------------------------- */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 1.75rem;
+      align-items: start;
+    }
+
+    @media (max-width: 1040px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .calculator-viewport {
+      position: relative;
+    }
+
+    .calculator-panel {
+      display: none;
+      animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .calculator-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Two column calc layout: Left Inputs, Right Outputs */
+    .calc-card-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.95fr;
+      gap: 1.5rem;
+      background: var(--glass-surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--card-shadow);
+      padding: 2rem;
+      box-sizing: border-box;
+    }
+
+    @media (max-width: 860px) {
+      .calc-card-grid {
+        grid-template-columns: 1fr;
+        padding: 1.35rem;
+      }
+    }
+
+    .calc-inputs-col, .calc-outputs-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    .section-header {
+      margin-bottom: 0.25rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .section-header p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    /* Preset Quick-Buttons */
+    .preset-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0.65rem 0.85rem;
+      background: var(--glass-surface-alt);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+    }
+
+    .preset-bar span {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .preset-chip {
+      background: var(--input-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--text-main);
+      padding: 0.3rem 0.7rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border-radius: 20px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: var(--transition-smooth);
+    }
+
+    .preset-chip:hover {
+      border-color: var(--accent-indigo);
+      background: rgba(99, 102, 241, 0.15);
+      color: var(--accent-indigo);
+    }
+
+    /* Form Fields & Controls */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .field-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .field-hint {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: normal;
+    }
+
+    .input-box-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-prefix, .input-suffix {
+      position: absolute;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .input-prefix { left: 1rem; }
+    .input-suffix { right: 1rem; }
+
+    input[type="number"], select {
+      width: 100%;
+      height: 48px;
+      padding: 0 1rem;
+      background: var(--input-bg);
+      border: 1.5px solid var(--input-border);
+      border-radius: var(--radius-md);
+      color: var(--input-text);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: var(--transition-smooth);
+      outline: none;
+    }
+
+    input[type="number"].has-prefix { padding-left: 2.2rem; }
+    input[type="number"].has-suffix { padding-right: 3.2rem; }
+
+    input[type="number"]:focus, select:focus {
+      border-color: var(--accent-indigo);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
+      background: var(--glass-surface-hover);
+    }
+
+    /* Sliders */
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 0.15rem;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      background: var(--slider-track);
+      border-radius: 10px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #6366f1;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.2);
+      background: #4f46e5;
+    }
+
+    /* Pill Selectors */
+    .pill-group {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 0.5rem;
+    }
+
+    .pill-option {
+      position: relative;
+    }
+
+    .pill-option input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .pill-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.65rem 0.5rem;
+      background: var(--input-bg);
+      border: 1.5px solid var(--input-border);
+      border-radius: var(--radius-md);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      text-align: center;
+    }
+
+    .pill-option input[type="radio"]:checked + .pill-label {
+      background: rgba(99, 102, 241, 0.18);
+      border-color: var(--accent-indigo);
+      color: var(--text-main);
+      box-shadow: 0 4px 12px -2px rgba(99, 102, 241, 0.3);
+    }
+
+    /* Output Results Card */
+    .results-hero-card {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(6, 182, 212, 0.1) 100%);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      border-radius: var(--radius-lg);
+      padding: 1.6rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--glass-inner-glow);
+    }
+
+    .results-hero-card::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.25), transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-indigo);
+      background: rgba(99, 102, 241, 0.18);
+      padding: 0.3rem 0.8rem;
+      border-radius: 30px;
+      margin-bottom: 0.65rem;
+    }
+
+    .hero-metric-val {
+      font-size: 2.75rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: #ffffff;
+      text-shadow: 0 4px 20px rgba(99, 102, 241, 0.4);
+    }
+
+    [data-theme="light"] .hero-metric-val {
+      color: #0f172a;
+      text-shadow: none;
+    }
+
+    .hero-metric-unit {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-left: 0.2rem;
+    }
+
+    .hero-subtext {
+      font-size: 0.825rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+    }
+
+    /* Sub Metrics Grid */
+    .metrics-subgrid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+    }
+
+    .metric-subcard {
+      background: var(--glass-surface-alt);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      padding: 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .subcard-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .subcard-val {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text-main);
+    }
+
+    /* Stacked Visual Bar */
+    .visual-bar-container {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .bar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .stacked-bar {
+      height: 14px;
+      border-radius: 7px;
+      display: flex;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--glass-border);
+    }
+
+    .bar-segment {
+      height: 100%;
+      transition: width 0.4s ease;
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+    }
+
+    /* Action Buttons Row */
+    .calc-action-row {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+    }
+
+    .btn-secondary, .btn-primary {
+      flex: 1;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .btn-secondary {
+      background: var(--input-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--text-muted);
+    }
+
+    .btn-secondary:hover {
+      background: var(--glass-surface-hover);
+      color: var(--text-main);
+      border-color: var(--glass-border-focus);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      border: none;
+      color: #ffffff;
+      box-shadow: 0 4px 15px -2px rgba(99, 102, 241, 0.4);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px -2px rgba(99, 102, 241, 0.5);
+    }
+
+    /* -------------------------------------------------------------
+       SIDEBAR & RIGHT COLUMN
+    -------------------------------------------------------------- */
+    .sidebar-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .sidebar-widget {
+      background: var(--glass-surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .widget-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-main);
+    }
+
+    .widget-content p {
+      font-size: 0.825rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-top: 0.35rem;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .feature-list li svg {
+      color: var(--accent-emerald);
+      flex-shrink: 0;
+    }
+
+    /* -------------------------------------------------------------
+       AFFILIATE MONETIZATION SIDEBAR CARD (High-Converting)
+    -------------------------------------------------------------- */
+    .affiliate-card {
+      background: linear-gradient(145deg, rgba(24, 32, 52, 0.85) 0%, rgba(15, 23, 42, 0.92) 100%);
+      border: 1.5px solid rgba(245, 158, 11, 0.35);
+      border-radius: var(--radius-xl);
+      padding: 1.25rem;
+      box-shadow: 0 16px 36px -12px rgba(245, 158, 11, 0.15), var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    [data-theme="light"] .affiliate-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.95) 0%, rgba(254, 243, 199, 0.3) 100%);
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+
+    .affiliate-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 90px;
+      height: 90px;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.22), transparent 70%);
+      pointer-events: none;
+    }
+
+    .aff-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .aff-badge-curated {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #f59e0b;
+      background: rgba(245, 158, 11, 0.14);
+      padding: 0.25rem 0.65rem;
+      border-radius: 20px;
+      border: 1px solid rgba(245, 158, 11, 0.25);
+    }
+
+    .aff-filter-bar {
+      display: flex;
+      gap: 0.35rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+
+    .aff-filter-bar::-webkit-scrollbar { display: none; }
+
+    .aff-filter-chip {
+      background: var(--input-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 20px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: var(--transition-smooth);
+    }
+
+    .aff-filter-chip:hover, .aff-filter-chip.active {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: var(--amazon-gold);
+      color: var(--amazon-gold);
+    }
+
+    .aff-product-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .aff-item-card {
+      background: var(--glass-surface-alt);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      padding: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      transition: var(--transition-smooth);
+      position: relative;
+    }
+
+    .aff-item-card:hover {
+      border-color: rgba(245, 158, 11, 0.5);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px -6px rgba(0,0,0,0.3);
+    }
+
+    .aff-item-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .aff-item-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(217, 119, 6, 0.25));
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      flex-shrink: 0;
+    }
+
+    .aff-item-meta h4 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text-main);
+    }
+
+    .aff-rating {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.7rem;
+      color: #f59e0b;
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    .aff-rating span {
+      color: var(--text-dim);
+      font-weight: normal;
+    }
+
+    .aff-item-desc {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .aff-price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.2rem;
+    }
+
+    .aff-price {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .aff-prime-tag {
+      font-size: 0.68rem;
+      color: #06b6d4;
+      font-weight: 700;
+    }
+
+    .btn-amazon {
+      width: 100%;
+      height: 36px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #111827;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 4px 12px -2px rgba(245, 158, 11, 0.4);
+      transition: var(--transition-smooth);
+    }
+
+    .btn-amazon:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px -2px rgba(245, 158, 11, 0.55);
+      color: #000;
+    }
+
+    .aff-disclosure {
+      font-size: 0.65rem;
+      color: var(--text-dim);
+      line-height: 1.35;
+      text-align: center;
+      border-top: 1px solid var(--glass-border);
+      padding-top: 0.5rem;
+      margin-top: 0.25rem;
+    }
+
+    /* -------------------------------------------------------------
+       GLOBAL CURRENCY SELECTOR & CONVERTER WIDGET
+    -------------------------------------------------------------- */
+    .currency-picker-container {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      height: 40px;
+      padding: 0 0.65rem;
+      border-radius: var(--radius-md);
+      background: var(--input-bg);
+      border: 1px solid var(--glass-border);
+      transition: var(--transition-smooth);
+    }
+
+    .currency-picker-container:hover {
+      background: var(--glass-surface-hover);
+      border-color: var(--accent-indigo);
+    }
+
+    .currency-select-input {
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      outline: none;
+      padding: 0;
+      height: 100%;
+    }
+
+    .currency-select-input option {
+      background: #0f172a;
+      color: #f8fafc;
+    }
+
+    [data-theme="light"] .currency-select-input option {
+      background: #ffffff;
+      color: #0f172a;
+    }
+
+    .currency-converter-card {
+      border: 1.5px solid rgba(6, 182, 212, 0.35) !important;
+      background: linear-gradient(145deg, rgba(18, 24, 38, 0.85) 0%, rgba(13, 18, 30, 0.9) 100%) !important;
+    }
+
+    [data-theme="light"] .currency-converter-card {
+      border-color: rgba(6, 182, 212, 0.4) !important;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.95) 0%, rgba(236, 254, 255, 0.35) 100%) !important;
+    }
+
+    .conv-dropdown {
+      flex: 1;
+      height: 42px;
+      padding: 0 0.45rem;
+      background: var(--input-bg);
+      border: 1.5px solid var(--input-border);
+      border-radius: var(--radius-md);
+      color: var(--input-text);
+      font-family: inherit;
+      font-size: 0.825rem;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .btn-swap-curr {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--input-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      flex-shrink: 0;
+    }
+
+    .btn-swap-curr:hover {
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+      transform: rotate(180deg);
+    }
+
+    .conv-result-card {
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.12) 0%, rgba(99, 102, 241, 0.08) 100%);
+      border: 1px solid rgba(6, 182, 212, 0.3);
+      border-radius: var(--radius-md);
+      padding: 0.85rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .conv-source-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .conv-target-val {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+    }
+
+    .conv-rate-footer {
+      font-size: 0.68rem;
+      color: var(--accent-cyan);
+      font-weight: 600;
+    }
+
+    /* -------------------------------------------------------------
+       SUPPORT BANNER & UPI MODAL
+    -------------------------------------------------------------- */
+    .support-card {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.12) 0%, rgba(245, 158, 11, 0.08) 100%);
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      border-radius: var(--radius-xl);
+      padding: 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      box-shadow: var(--card-shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .support-text-area {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+      max-width: 640px;
+    }
+
+    .coffee-avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: var(--coffee-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      box-shadow: var(--coffee-shadow);
+      font-size: 1.6rem;
+      flex-shrink: 0;
+    }
+
+    .support-text-area h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .support-text-area p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    /* Modals System (Backdrop & Container) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 7, 18, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      background: var(--glass-surface);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.8);
+      width: 100%;
+      max-width: 480px;
+      padding: 2rem;
+      position: relative;
+      transform: scale(0.92);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open .modal-card {
+      transform: scale(1);
+    }
+
+    .modal-card.modal-lg {
+      max-width: 780px;
+      padding: 2.25rem;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+      background: var(--input-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--text-muted);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.2rem;
+      transition: var(--transition-smooth);
+    }
+
+    .modal-close:hover {
+      color: var(--text-main);
+      background: var(--glass-surface-hover);
+    }
+
+    /* UPI & Coffee Modal specifics */
+    .tier-options {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.5rem;
+      margin: 1.25rem 0;
+    }
+
+    @media (max-width: 440px) {
+      .tier-options {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .tier-card {
+      border: 1.5px solid var(--glass-border);
+      background: var(--input-bg);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 0.35rem;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .tier-card.selected {
+      border-color: #6366f1;
+      background: rgba(99, 102, 241, 0.16);
+      box-shadow: 0 4px 12px -2px rgba(99, 102, 241, 0.3);
+    }
+
+    .tier-card .tier-amount {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .tier-card .tier-desc {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    .upi-direct-btn {
+      width: 100%;
+      height: 50px;
+      background: var(--upi-btn-bg);
+      color: #ffffff !important;
+      border: none;
+      border-radius: var(--radius-md);
+      font-size: 0.98rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: var(--upi-shadow);
+      transition: var(--transition-smooth);
+      margin-top: 0.5rem;
+    }
+
+    .upi-direct-btn:hover {
+      filter: brightness(1.12);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px -4px rgba(99, 102, 241, 0.6);
+    }
+
+    /* UPI Apps Badges */
+    .upi-apps-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      margin: 0.85rem 0;
+      flex-wrap: wrap;
+    }
+
+    .app-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--glass-border);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    /* Fallback UPI Copy Field */
+    .upi-fallback-box {
+      margin-top: 1.25rem;
+      padding: 1rem;
+      background: var(--glass-surface-alt);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      text-align: left;
+    }
+
+    .upi-copy-group {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .upi-input-display {
+      flex: 1;
+      height: 40px;
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      border-radius: var(--radius-sm);
+      padding: 0 0.85rem;
+      font-family: monospace;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .btn-copy-upi {
+      height: 40px;
+      padding: 0 1rem;
+      background: var(--input-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 0.8rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: var(--transition-smooth);
+      white-space: nowrap;
+    }
+
+    .btn-copy-upi:hover {
+      background: var(--glass-surface-hover);
+      border-color: var(--accent-indigo);
+    }
+
+    /* QR Code Display Card */
+    .qr-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      background: #ffffff;
+      padding: 0.85rem;
+      border-radius: var(--radius-md);
+      margin: 0.85rem auto 0;
+      width: fit-content;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    }
+
+    .qr-container img {
+      width: 140px;
+      height: 140px;
+      display: block;
+    }
+
+    /* -------------------------------------------------------------
+       LEGAL COMPLIANCE MODAL (AdSense Ready)
+    -------------------------------------------------------------- */
+    .legal-tabs {
+      display: flex;
+      gap: 0.4rem;
+      border-bottom: 1px solid var(--glass-border);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.25rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .legal-tabs::-webkit-scrollbar { display: none; }
+
+    .legal-tab-btn {
+      background: transparent;
+      border: none;
+      padding: 0.5rem 0.85rem;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-radius: var(--radius-sm);
+      transition: var(--transition-smooth);
+      white-space: nowrap;
+    }
+
+    .legal-tab-btn:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .legal-tab-btn.active {
+      color: #ffffff;
+      background: var(--accent-indigo);
+    }
+
+    .legal-body {
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      line-height: 1.65;
+      max-height: 55vh;
+      overflow-y: auto;
+      padding-right: 0.5rem;
+    }
+
+    .legal-body h3 {
+      font-size: 1.15rem;
+      color: var(--text-main);
+      margin: 1.25rem 0 0.5rem;
+    }
+
+    .legal-body h3:first-child {
+      margin-top: 0;
+    }
+
+    .legal-body p {
+      margin-bottom: 0.85rem;
+    }
+
+    .legal-body ul {
+      margin: 0.5rem 0 0.85rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .legal-tab-pane {
+      display: none;
+    }
+
+    .legal-tab-pane.active {
+      display: block;
+    }
+
+    /* -------------------------------------------------------------
+       TOAST NOTIFICATION
+    -------------------------------------------------------------- */
+    .toast-pill {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 3000;
+      background: #0f172a;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 0.75rem 1.25rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.6);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+    }
+
+    .toast-pill.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* -------------------------------------------------------------
+       FOOTER
+    -------------------------------------------------------------- */
+    footer.hub-footer {
+      border-top: 1px solid var(--glass-border);
+      padding-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      text-align: center;
+      font-size: 0.825rem;
+      color: var(--text-muted);
+    }
+
+    .footer-nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.25rem 1.85rem;
+      list-style: none;
+    }
+
+    .footer-nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+      cursor: pointer;
+    }
+
+    .footer-nav a:hover {
+      color: var(--accent-indigo);
+    }
+
+    .footer-disclaimer-note {
+      max-width: 800px;
+      margin: 0 auto;
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      line-height: 1.5;
+    }
+
+    /* Color Helpers for Badges/Bars */
+    .bg-indigo { background: #6366f1; }
+    .bg-cyan { background: #06b6d4; }
+    .bg-emerald { background: #10b981; }
+    .bg-amber { background: #f59e0b; }
+    .bg-rose { background: #f43f5e; }
+    .bg-purple { background: #a855f7; }
+
+    .text-emerald { color: var(--accent-emerald) !important; }
+    .text-cyan { color: var(--accent-cyan) !important; }
+    .text-indigo { color: var(--accent-indigo) !important; }
+    .text-amber { color: var(--accent-amber) !important; }
+  </style>
+</head>
+<body data-theme="dark">
+
+  <!-- Ambient Animated Glassmorphism Background -->
+  <div class="bg-mesh-canvas">
+    <div class="mesh-blob mesh-blob-1"></div>
+    <div class="mesh-blob mesh-blob-2"></div>
+    <div class="mesh-blob mesh-blob-3"></div>
+  </div>
+
+  <div class="app-container">
+
+    <!-- Top Header -->
+    <header class="hub-header">
+      <div class="brand-area">
+        <div class="brand-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+            <line x1="8" y1="6" x2="16" y2="6"></line>
+            <line x1="16" y1="14" x2="16" y2="18"></line>
+            <path d="M16 10h.01"></path>
+            <path d="M12 10h.01"></path>
+            <path d="M8 10h.01"></path>
+            <path d="M12 14h.01"></path>
+            <path d="M8 14h.01"></path>
+            <path d="M12 18h.01"></path>
+            <path d="M8 18h.01"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>OmniCalc Hub</h1>
+          <p>Precision Utility Suite for Freelancers, Athletes & Savers</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <!-- Global Currency Selector -->
+        <div class="currency-picker-container" title="Select your preferred currency">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="color:var(--text-muted); flex-shrink:0;">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10z"></path>
+          </svg>
+          <select id="globalCurrencySelect" class="currency-select-input" onchange="changeGlobalCurrency(this.value)" aria-label="Select global currency">
+            <option value="INR" selected>🇮🇳 INR (₹)</option>
+            <option value="USD">🇺🇸 USD ($)</option>
+            <option value="EUR">🇪🇺 EUR (€)</option>
+            <option value="GBP">🇬🇧 GBP (£)</option>
+            <option value="CAD">🇨🇦 CAD (CA$)</option>
+            <option value="AUD">🇦🇺 AUD (AU$)</option>
+            <option value="AED">🇦🇪 AED (د.إ)</option>
+            <option value="SGD">🇸🇬 SGD (S$)</option>
+            <option value="JPY">🇯🇵 JPY (¥)</option>
+          </select>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button id="themeToggleBtn" class="btn-icon" title="Toggle Light/Dark Theme" aria-label="Toggle theme">
+          <svg id="themeIconSun" style="display:none;" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="themeIconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span id="themeLabelText">Light</span>
+        </button>
+
+        <!-- Buy Me a Coffee / UPI Direct Action -->
+        <button class="btn-icon btn-coffee" onclick="openCoffeeModal()" aria-label="Support with UPI or Coffee">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M2,21H20V19H2M20,8H18V5H20A2,2 0 0,1 22,7A2,2 0 0,1 20,8M4,3H18V14A3,3 0 0,1 15,17H7A3,3 0 0,1 4,14V3Z"/>
+          </svg>
+          <span>Support / UPI</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Top Display Ad Unit (Google AdSense Responsive Billboard) -->
+    <div class="ad-slot-wrapper ad-leaderboard-unit">
+      <div class="ad-label-bar">
+        <span>Advertisement</span>
+        <span class="ad-badge">Responsive Ad</span>
+      </div>
+      <!-- Live Google AdSense Tag -->
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-YOUR_ADSENSE_ID"
+           data-ad-slot="1234567890"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>
+           (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
+
+    <!-- Navigation Tab Bar -->
+    <div class="tab-nav-wrapper">
+      <nav class="tab-bar" role="tablist">
+        <button class="tab-btn active" data-target="panel-freelance" role="tab" aria-selected="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+          </svg>
+          <span>Freelance Hourly Rate</span>
+        </button>
+
+        <button class="tab-btn" data-target="panel-fitness" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 20V10"></path>
+            <path d="M12 20V4"></path>
+            <path d="M6 20v-6"></path>
+          </svg>
+          <span>Fitness & Macros</span>
+        </button>
+
+        <button class="tab-btn" data-target="panel-savings" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="1" x2="12" y2="23"></line>
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+          </svg>
+          <span>Savings & Compound Interest</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Main Content Grid -->
+    <main class="main-grid">
+
+      <!-- Viewport of Active Calculator Panels -->
+      <div class="calculator-viewport">
+
+        <!-- =========================================================
+             1. FREELANCE HOURLY RATE CALCULATOR
+        ========================================================== -->
+        <section id="panel-freelance" class="calculator-panel active">
+          <div class="calc-card-grid">
+
+            <!-- Inputs Column -->
+            <div class="calc-inputs-col">
+              <div class="section-header">
+                <h2>
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"></path>
+                    <path d="M12 18V6"></path>
+                  </svg>
+                  Rate Parameters
+                </h2>
+                <p>Calculate your true billable hourly rate accounting for overhead and time off.</p>
+              </div>
+
+              <!-- Quick Presets -->
+              <div class="preset-bar">
+                <span>Presets:</span>
+                <button type="button" class="preset-chip" onclick="applyFreelancePreset(50000, 300, 25, 3, 20)">Junior ($50k)</button>
+                <button type="button" class="preset-chip" onclick="applyFreelancePreset(90000, 600, 24, 4, 25)">Mid Pro ($90k)</button>
+                <button type="button" class="preset-chip" onclick="applyFreelancePreset(160000, 1200, 20, 6, 30)">Senior ($160k)</button>
+              </div>
+
+              <!-- Input: Target Annual Income -->
+              <div class="field-group">
+                <div class="field-label-row">
+                  <label for="fl_income">Target Net Annual Income</label>
+                  <span class="field-hint">What you want to take home</span>
+                </div>
+                <div class="input-box-wrapper">
+                  <span class="input-prefix">$</span>
+                  <input type="number" id="fl_income" class="has-prefix" value="85000" min="5000" step="1000">
+                </div>
+                <div class="slider-row">
+                  <input type="range" id="fl_income_range" min="20000" max="300000" step="2500" value="85000">
+                </div>
+              </div>
+
+              <!-- Input: Monthly Business Expenses -->
+              <div class="field-group">
+                <div class="field-label-row">
+                  <label for="fl_expenses">Monthly Business Expenses</label>
+                  <span class="field-hint">Software, hardware, internet, insurance</span>
+                </div>
+                <div class="input-box-wrapper">
+                  <span class="input-prefix">$</span>
+                  <input type="number" id="fl_expenses" class="has-prefix" value="450" min="0" step="50">
+                </div>
+                <div class="slider-row">
+                  <input type="range" id="fl_expenses_range" min="0" max="4000" step="50" value="450">
+                </div>
+              </div>
+
+              <!-- Input: Billable Hours/Week -->
+              <div class="field-group">
+                <div class="field-label-row">
+                  <label for="fl_hours">Billable Hours per Week</label>
+                  <span class="field-hint">Avg freelance reality is 20-28 hrs/wk</span>
+                </div>
+                <div class="input-box-wrapper">
+                  <input type="number" id="fl_hours" class="has-suffix" value="25" min="5" max="60" step="1">
+                  <span class="input-suffix">hrs/wk</span>
+                </div>
+                <div class="slider-row">
+                  <input type="range" id="fl_hours_range" min="5" max="50" step="1" value="25">
+                </div>
+              </div>
+
+              <!-- Input: Vacation Weeks per Year -->
+              <div class="field-group">
+                <div class="field-label-row">
+                  <label for="fl_vacation">Vacation & Sick Weeks / Year</label>
+                  <span class="field-hint">Holidays, illness, personal days</span>
+                </div>
+                <div class="input-box-wrapper">
+                  <input type="number" id="fl_vacation" class="has-suffix" value="4" min="0" max="20" step="1">
+                  <span class="input-suffix">weeks</span>
+                </div>
+                <div class="slider-row">
+                  <input type="range" id="fl_vacation_range" min="0" max="14" step="1" value="4">
+                </div>
+              </div>
+
+              <!-- Input: Tax & Buffer Reserve -->
+              <div class="field-group">
+                <div class="field-label-row">
+                  <label for="fl_tax">Tax & Emergency Buffer</label>
+                  <span class="field-hint">Recommended 20% - 30%</span>
+                </div>
+                <div class="input-box-wrapper">
+                  <input type="number" id="fl_tax" class="has-suffix" value="25" min="0" max="50" step="1">
+                  <span class="input-suffix">%</span>
+                </div>
+                <div class="slider-row">
+                  <input type="range" id="fl_tax_range" min="0" max="45" step="1" value="25">
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Outputs Column -->
+            <div class="calc-outputs-col">
+              <!-- Hero Result -->
+              <div class="results-hero-card">
+                <span class="hero-badge">Recommended Minimum Rate</span>
+                <div class="hero-metric-val">
+                  <span id="fl_out_hourly">$99</span><span class="hero-metric-unit">/ hr</span>
+                </div>
+                <p class="hero-subtext">Charge at least this rate to guarantee your net target and stay profitable.</p>
+              </div>
+
+              <!-- Sub-metrics Grid -->
+              <div class="metrics-subgrid">
+                <div class="metric-subcard">
+                  <span class="subcard-label">Day Rate (8h eq.)</span>
+                  <span class="subcard-val text-indigo" id="fl_out_day">$792</span>
+                </div>
+                <div class="metric-subcard">
+                  <span class="subcard-label">Monthly Gross Target</span>
+                  <span class="subcard-val text-cyan" id="fl_out_monthly">$9,895</span>
+                </div>
+                <div class="metric-subcard">
+                  <span class="subcard-label">Annual Billable Hours</span>
+                  <span class="subcard-val" id="fl_out_annual_hrs">1,200 hrs</span>
+                </div>
+                <div class="metric-subcard">
+                  <span class="subcard-label">Total Gross Required</span>
+                  <span class="subcard-val text-emerald" id="fl_out_gross">$118,750</span>
+                </div>
+              </div>
+
+              <!-- Visual Breakdown Stacked Bar -->
+              <div class="visual-bar-container">
+                <div class="bar-header">
+                  <span>Revenue Allocation</span>
+                  <span id="fl_out_ratio_hint" style="color:var(--text-muted); font-size:0.75rem;">Take-home vs Taxes vs Ops</span>
+                </div>
+                <div class="stacked-bar">
+                  <div id="fl_bar_income" class="bar-segment bg-emerald" style="width: 70%;" title="Take Home"></div>
+                  <div id="fl_bar_tax" class="bar-segment bg-amber" style="width: 25%;" title="Tax & Buffer"></div>
+                  <div id="fl_bar_expenses" class="bar-segment bg-rose" style="width: 5%;" title="Business Expenses"></div>
+                </div>
+                <div class="legend-row">
+                  <div class="legend-item"><div class="legend-dot bg-emerald"></div><span>Take-Home Pay (<span id="fl_pct_income">71%</span>)</span></div>
+                  <div class="legend-item"><div class="legend-dot bg-amber"></div><span>Taxes (<span id="fl_pct_tax">24%</span>)</span></div>
+                  <div class="legend-item"><div class="legend-dot bg-rose"></div><span>Overhead (<span id="fl_pct_expenses">5%</span>)</span></div>
+                </div>
+              </div>
+
+              <!-- Actions -->
+              <div class="calc-action-row">
+                <button type="button" class="btn-secondary" onclick="resetFreelance()">Reset</button>
+                <button type="button" class="btn-primary" onclick="copyFreelanceSummary()">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  Copy Summary
+                </button>
+              </div>
+
+            </div>
+
+          </div>
+        </section>
+
+
+        <!-- =========================================================
+             2. FITNESS & DAILY MACRO CALCULATOR
+        ========================================================== -->
+        <section id="panel-fitness" class="calculator-panel">
+          <div class="calc-card-grid">
+
+            <!-- Inputs Column -->
+            <div class="calc-inputs-col">
+              <div class="section-header">
+                <h2>
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                  </svg>
+                  Biometrics & Goal
+                </h2>
+                <p>Calculate your accurate BMR, TDEE maintenance, and optimal macronutrient split.</p>
+              </div>
+
+              <!-- Quick Presets -->
+              <div class="preset-bar">
+                <span>Goal Presets:</span>
+                <button type="button" class="preset-chip" onclick="applyFitnessPreset('male', 28, 78, 178, '1.55', 'cut_mild')">Fat Loss</button>
+                <button type="button" class="preset-chip" onclick="applyFitnessPreset('female', 26, 60, 165, '1.375', 'maintain')">Maintenance</button>
+                <button type="button" class="preset-chip" onclick="applyFitnessPreset('male', 24, 72, 180, '1.725', 'bulk_lean')">Muscle Hypertrophy</button>
+              </div>
+
+              <!-- Gender Selection -->
+              <div class="field-group">
+                <div class="field-label-row">
+                  <label>Biological Gender</label>
+                  <span class="field-hint">Mifflin-St Jeor formula</span>
+                </div>
+                <div class="pill-group">
+                  <label class="pill-option">
+                    <input type="radio" name="fit_gender" value="male" checked>
+                    <span class="pill-label">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="14" r="5"></circle><line x1="19" y1="5" x2="13.6" y2="10.4"></line><line x1="19" y1="5" x2="14" y2="5"></line><line x1="19" y1="5" x2="19" y2="10"></line></svg>
+                      Male
+                    </span>
+                  </label>
+                  <label class="pill-option">
+                    <input type="radio" name="fit_gender" value="female">
+                    <span class="pill-label">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="5"></circle><line x1="12" y1="14" x2="12" y2="21"></line><line x1="9" y1="18" x2="15" y2="18"></line></svg>
+                      Female
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Age & Weight Grid -->
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.85rem;">
+                <!-- Age -->
+                <div class="field-group">
+                  <div class="field-label-row">
+                    <label for="fit_age">Age</label>
+                  </div>
+                  <div class="input-box-wrapper">
+                    <input type="number" id="fit_age" class="has-suffix" value="28" min="15" max="100">
+                    <span class="input-suffix">yrs</span>
+                  </div>
+                </div>
+
+                <!-- Weight (kg) -->
+                <div class="field-group">
+                  <div class="field-label-row">
+                    <label for="fit_weight">Weight</label>
+                  </div>
+                  <div class="input-box-wrapper">
+                    <input type="number" id="fit_weight" class="has-suffix" value="75" min="30" max="250" step="0.5">
+                    <span class="input-suffix">kg</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Height (cm) -->
+              <div class="field-group">
+                <div class="field-label-row">
+                  <label for="fit_height">Height</label>
+                  <span class="field-hint" id="fit_height_feet">~5 ft 9 in</span>
+                </div>
+                <div class="input-box-wrapper">
+                  <input type="number" id="fit_height" class="has-suffix" value="176" min="100" max="230">
+                  <span class="input-suffix">cm</span>
+                </div>
+                <div class="slider-row">
+                  <input type="range" id="fit_height_range" min="130" max="215" value="176">
+                </div>
+              </div>
+
+              <!-- Activity Level -->
+              <div class="field-group">
+                <div class="field-label-row">
+                  <label for="fit_activity">Daily Activity Level</label>
+                </div>
+                <select id="fit_activity">
+                  <option value="1.2">Sedentary (Desk job, little to no exercise)</option>
+                  <option value="1.375">Lightly Active (Exercise 1-3 days/week)</option>
+                  <option value="1.55" selected>Moderately Active (Moderate exercise 3-5 days/week)</option>
+                  <option value="1.725">Very Active (Heavy training 6-7 days/week)</option>
+                  <option value="1.9">Extremely Active (Athletic training / physical labor)</option>
+                </select>
+              </div>
+
+              <!-- Fitness Goal -->
+              <div class="field-group">
+                <div class="field-label-row">
+                  <label for="fit_goal">Target Goal</label>
+                  <span class="field-hint">Caloric adjustment</span>
+                </div>
+                <select id="fit_goal">
+                  <option value="cut_agg">Aggressive Fat Loss (-20% deficit)</option>
+                  <option value="cut_mild">Moderate Fat Loss (-12% deficit)</option>
+                  <option value="maintain" selected>Maintain Current Weight (0%)</option>
+                  <option value="bulk_lean">Lean Muscle Build (+10% surplus)</option>
+                  <option value="bulk_agg">Aggressive Bulking (+18% surplus)</option>
+                </select>
+              </div>
+
+              <!-- Macro Preference Split -->
+              <div class="field-group">
+                <div class="field-label-row">
+                  <label for="fit_macro_pref">Macro Distribution</label>
+                </div>
+                <select id="fit_macro_pref">
+                  <option value="balanced" selected>Balanced (30% Protein / 40% Carbs / 30% Fat)</option>
+                  <option value="high_protein">High Protein Fitness (35% Protein / 40% Carbs / 25% Fat)</option>
+                  <option value="low_carb">Low Carb Focus (35% Protein / 20% Carbs / 45% Fat)</option>
+                  <option value="keto">Keto Friendly (25% Protein / 5% Carbs / 70% Fat)</option>
+                </select>
+              </div>
+
+            </div>
+
+            <!-- Outputs Column -->
+            <div class="calc-outputs-col">
+              <!-- Hero Result -->
+              <div class="results-hero-card">
+                <span class="hero-badge">Daily Target Calories</span>
+                <div class="hero-metric-val">
+                  <span id="fit_out_calories">2,450</span><span class="hero-metric-unit">kcal / day</span>
+                </div>
+                <p class="hero-subtext" id="fit_out_goal_label">Maintenance level to preserve your current physique.</p>
+              </div>
+
+              <!-- Macro Nutrient Trio Breakdown -->
+              <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:0.65rem;">
+                <!-- Protein -->
+                <div class="metric-subcard" style="border-top:3px solid #6366f1;">
+                  <span class="subcard-label">🍗 Protein</span>
+                  <span class="subcard-val text-indigo" id="fit_out_protein">184g</span>
+                  <span style="font-size:0.7rem; color:var(--text-muted);" id="fit_out_protein_cal">736 kcal</span>
+                </div>
+
+                <!-- Carbs -->
+                <div class="metric-subcard" style="border-top:3px solid #06b6d4;">
+                  <span class="subcard-label">🍚 Carbs</span>
+                  <span class="subcard-val text-cyan" id="fit_out_carbs">245g</span>
+                  <span style="font-size:0.7rem; color:var(--text-muted);" id="fit_out_carbs_cal">980 kcal</span>
+                </div>
+
+                <!-- Fat -->
+                <div class="metric-subcard" style="border-top:3px solid #f59e0b;">
+                  <span class="subcard-label">🥑 Fats</span>
+                  <span class="subcard-val text-amber" id="fit_out_fat">82g</span>
+                  <span style="font-size:0.7rem; color:var(--text-muted);" id="fit_out_fat_cal">734 kcal</span>
+                </div>
+              </div>
+
+              <!-- Basal & TDEE details -->
+              <div class="metrics-subgrid">
+                <div class="metric-subcard">
+                  <span class="subcard-label">Basal Metabolic Rate (BMR)</span>
+                  <span class="subcard-val" id="fit_out_bmr">1,710 kcal</span>
+                </div>
+                <div class="metric-subcard">
+                  <span class="subcard-label">Total Daily Energy (TDEE)</span>
+                  <span class="subcard-val text-cyan" id="fit_out_tdee">2,650 kcal</span>
+                </div>
+                <div class="metric-subcard">
+                  <span class="subcard-label">Body Mass Index (BMI)</span>
+                  <span class="subcard-val" id="fit_out_bmi">24.2 <span style="font-size:0.75rem; font-weight:normal;" id="fit_out_bmi_status">(Normal)</span></span>
+                </div>
+                <div class="metric-subcard">
+                  <span class="subcard-label">Daily Water Target</span>
+                  <span class="subcard-val text-emerald" id="fit_out_water">2.6 Liters</span>
+                </div>
+              </div>
+
+              <!-- Visual Macro Stacked Bar -->
+              <div class="visual-bar-container">
+                <div class="bar-header">
+                  <span>Macronutrient Ratio (% of Total Calories)</span>
+                </div>
+                <div class="stacked-bar">
+                  <div id="fit_bar_p" class="bar-segment bg-indigo" style="width: 30%;" title="Protein"></div>
+                  <div id="fit_bar_c" class="bar-segment bg-cyan" style="width: 40%;" title="Carbohydrates"></div>
+                  <div id="fit_bar_f" class="bar-segment bg-amber" style="width: 30%;" title="Fats"></div>
+                </div>
+                <div class="legend-row">
+                  <div class="legend-item"><div class="legend-dot bg-indigo"></div><span>Protein: <strong id="fit_pct_p">30%</strong></span></div>
+                  <div class="legend-item"><div class="legend-dot bg-cyan"></div><span>Carbs: <strong id="fit_pct_c">40%</strong></span></div>
+                  <div class="legend-item"><div class="legend-dot bg-amber"></div><span>Fats: <strong id="fit_pct_f">30%</strong></span></div>
+                </div>
+              </div>
+
+              <!-- Actions -->
+              <div class="calc-action-row">
+                <button type="button" class="btn-secondary" onclick="resetFitness()">Reset</button>
+                <button type="button" class="btn-primary" onclick="copyFitnessSummary()">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  Copy Meal Targets
+                </button>
+              </div>
+
+            </div>
+
+          </div>
+        </section>
+
+
+        <!-- =========================================================
+             3. SAVINGS & COMPOUND INTEREST CALCULATOR
+        ========================================================== -->
+        <section id="panel-savings" class="calculator-panel">
+          <div class="calc-card-grid">
+
+            <!-- Inputs Column -->
+            <div class="calc-inputs-col">
+              <div class="section-header">
+                <h2>
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                    <polyline points="17 6 23 6 23 12"></polyline>
+                  </svg>
+                  Investment Horizon
+                </h2>
+                <p>Simulate the compounding velocity of your capital over time with regular contributions.</p>
+              </div>
+
+              <!-- Quick Presets -->
+              <div class="preset-bar">
+                <span>Presets:</span>
+                <button type="button" class="preset-chip" onclick="applySavingsPreset(2000, 250, 7.5, 10)">Starter 10yr</button>
+                <button type="button" class="preset-chip" onclick="applySavingsPreset(10000, 600, 9, 20)">Wealth 20yr</button>
+                <button type="button" class="preset-chip" onclick="applySavingsPreset(25000, 1200, 10, 30)">Freedom 30yr</button>
+              </div>
+
+              <!-- Input: Initial Deposit -->
+              <div class="field-group">
+                <div class="field-label-row">
+                  <label for="sav_initial">Initial Principal Deposit</label>
+                  <span class="field-hint">Starting balance</span>
+                </div>
+                <div class="input-box-wrapper">
+                  <span class="input-prefix">$</span>
+                  <input type="number" id="sav_initial" class="has-prefix" value="5000" min="0" step="500">
+                </div>
+                <div class="slider-row">
+                  <input type="range" id="sav_initial_range" min="0" max="100000" step="1000" value="5000">
+                </div>
+              </div>
+
+              <!-- Input: Monthly Contribution -->
+              <div class="field-group">
+                <div class="field-label-row">
+                  <label for="sav_monthly">Monthly Contribution</label>
+                  <span class="field-hint">Deposited every month</span>
+                </div>
+                <div class="input-box-wrapper">
+                  <span class="input-prefix">$</span>
+                  <input type="number" id="sav_monthly" class="has-prefix" value="400" min="0" step="50">
+                </div>
+                <div class="slider-row">
+                  <input type="range" id="sav_monthly_range" min="0" max="5000" step="50" value="400">
+                </div>
+              </div>
+
+              <!-- Input: Annual Interest Rate -->
+              <div class="field-group">
+                <div class="field-label-row">
+                  <label for="sav_rate">Estimated Annual Return (APY)</label>
+                  <span class="field-hint">Historical S&P 500 avg ~8-10%</span>
+                </div>
+                <div class="input-box-wrapper">
+                  <input type="number" id="sav_rate" class="has-suffix" value="8" min="0.1" max="30" step="0.25">
+                  <span class="input-suffix">%</span>
+                </div>
+                <div class="slider-row">
+                  <input type="range" id="sav_rate_range" min="1" max="20" step="0.5" value="8">
+                </div>
+              </div>
+
+              <!-- Input: Time Horizon (Years) -->
+              <div class="field-group">
+                <div class="field-label-row">
+                  <label for="sav_years">Investment Time Horizon</label>
+                  <span class="field-hint">Years to let compound</span>
+                </div>
+                <div class="input-box-wrapper">
+                  <input type="number" id="sav_years" class="has-suffix" value="10" min="1" max="50" step="1">
+                  <span class="input-suffix">years</span>
+                </div>
+                <div class="slider-row">
+                  <input type="range" id="sav_years_range" min="1" max="40" step="1" value="10">
+                </div>
+              </div>
+
+              <!-- Compounding Frequency -->
+              <div class="field-group">
+                <div class="field-label-row">
+                  <label>Compounding Frequency</label>
+                </div>
+                <div class="pill-group">
+                  <label class="pill-option">
+                    <input type="radio" name="sav_freq" value="12" checked>
+                    <span class="pill-label">Monthly (12x/yr)</span>
+                  </label>
+                  <label class="pill-option">
+                    <input type="radio" name="sav_freq" value="1">
+                    <span class="pill-label">Annually (1x/yr)</span>
+                  </label>
+                  <label class="pill-option">
+                    <input type="radio" name="sav_freq" value="365">
+                    <span class="pill-label">Daily (365x/yr)</span>
+                  </label>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Outputs Column -->
+            <div class="calc-outputs-col">
+              <!-- Hero Result -->
+              <div class="results-hero-card">
+                <span class="hero-badge">Total Future Balance</span>
+                <div class="hero-metric-val">
+                  <span id="sav_out_total">$84,103</span>
+                </div>
+                <p class="hero-subtext">Estimated account balance at maturity with compound interest.</p>
+              </div>
+
+              <!-- Sub-metrics Grid -->
+              <div class="metrics-subgrid">
+                <div class="metric-subcard">
+                  <span class="subcard-label">Total Principal Invested</span>
+                  <span class="subcard-val text-indigo" id="sav_out_principal">$53,000</span>
+                </div>
+                <div class="metric-subcard">
+                  <span class="subcard-label">Total Interest Earned</span>
+                  <span class="subcard-val text-emerald" id="sav_out_interest">$31,103</span>
+                </div>
+                <div class="metric-subcard">
+                  <span class="subcard-label">Growth Factor</span>
+                  <span class="subcard-val text-cyan" id="sav_out_multiplier">1.59x</span>
+                </div>
+                <div class="metric-subcard">
+                  <span class="subcard-label">Interest % of Portfolio</span>
+                  <span class="subcard-val text-amber" id="sav_out_interest_pct">37.0%</span>
+                </div>
+              </div>
+
+              <!-- Visual Breakdown Stacked Bar -->
+              <div class="visual-bar-container">
+                <div class="bar-header">
+                  <span>Principal vs. Compound Growth</span>
+                  <span id="sav_ratio_text" style="color:var(--text-muted); font-size:0.75rem;">63% Principal / 37% Interest</span>
+                </div>
+                <div class="stacked-bar">
+                  <div id="sav_bar_principal" class="bar-segment bg-indigo" style="width: 63%;" title="Principal Contributed"></div>
+                  <div id="sav_bar_interest" class="bar-segment bg-emerald" style="width: 37%;" title="Compound Interest"></div>
+                </div>
+                <div class="legend-row">
+                  <div class="legend-item"><div class="legend-dot bg-indigo"></div><span>Total Principal Contributed</span></div>
+                  <div class="legend-item"><div class="legend-dot bg-emerald"></div><span>Compound Interest Earned</span></div>
+                </div>
+              </div>
+
+              <!-- Milestone Micro Table -->
+              <div style="background:var(--glass-surface-alt); border:1px solid var(--glass-border); border-radius:var(--radius-md); padding:0.85rem;">
+                <div style="font-size:0.75rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:0.5rem;">
+                  Growth Timeline Preview
+                </div>
+                <div id="sav_milestones_row" style="display:flex; justify-content:space-between; font-size:0.8rem;">
+                  <!-- Dynamic milestones populated by JS -->
+                </div>
+              </div>
+
+              <!-- Actions -->
+              <div class="calc-action-row">
+                <button type="button" class="btn-secondary" onclick="resetSavings()">Reset</button>
+                <button type="button" class="btn-primary" onclick="copySavingsSummary()">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  Copy Projection
+                </button>
+              </div>
+
+            </div>
+
+          </div>
+        </section>
+
+        <!-- Responsive Sponsor / Ad Unit Placed Below Calculator Box -->
+        <div class="ad-slot-wrapper ad-mid-calc-unit">
+          <div class="ad-label-bar">
+            <span>Advertisement</span>
+            <span class="ad-badge">Sponsored</span>
+          </div>
+          <ins class="adsbygoogle"
+               style="display:block"
+               data-ad-client="ca-pub-YOUR_ADSENSE_ID"
+               data-ad-slot="2345678901"
+               data-ad-format="auto"
+               data-full-width-responsive="true"></ins>
+          <script>
+               (adsbygoogle = window.adsbygoogle || []).push({});
+          </script>
+        </div>
+
+        <!-- Leaderboard Ad Unit Placed Below Sponsored Box -->
+        <div class="ad-slot-wrapper ad-leaderboard-unit" style="margin-top: 1rem;">
+          <div class="ad-label-bar">
+            <span>Advertisement</span>
+            <span class="ad-badge">Leaderboard Ad</span>
+          </div>
+          <ins class="adsbygoogle"
+               style="display:block"
+               data-ad-client="ca-pub-YOUR_ADSENSE_ID"
+               data-ad-slot="3456789012"
+               data-ad-format="auto"
+               data-full-width-responsive="true"></ins>
+          <script>
+               (adsbygoogle = window.adsbygoogle || []).push({});
+          </script>
+        </div>
+
+      </div>
+
+      <!-- Right Column: Sidebar & Tools -->
+      <aside class="sidebar-col">
+
+        <!-- Live Multi-Currency Converter Card -->
+        <div class="sidebar-widget currency-converter-card" id="currencyConverterWidget">
+          <div class="widget-title" style="justify-content:space-between;">
+            <span style="display:flex; align-items:center; gap:0.5rem;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2.2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="2" x2="12" y2="22"></line>
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+              </svg>
+              Currency Converter
+            </span>
+            <span class="aff-badge-curated" style="color:var(--accent-cyan); background:rgba(6,182,212,0.14); border-color:rgba(6,182,212,0.25);">
+              Live Rates
+            </span>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:0.75rem;">
+            <!-- Amount Input -->
+            <div class="field-group">
+              <div class="input-box-wrapper">
+                <span class="input-prefix" id="conv_from_symbol" style="left:0.85rem;">$</span>
+                <input type="number" id="conv_amount" value="100" min="0" step="any" class="has-prefix" placeholder="Amount" style="height:42px; font-size:0.95rem;">
+              </div>
+            </div>
+
+            <!-- Currency Selectors Row with Swap -->
+            <div style="display:flex; align-items:center; gap:0.5rem;">
+              <select id="conv_from_curr" class="conv-dropdown" aria-label="Convert from currency">
+                <option value="USD" selected>🇺🇸 USD</option>
+                <option value="INR">🇮🇳 INR</option>
+                <option value="EUR">🇪🇺 EUR</option>
+                <option value="GBP">🇬🇧 GBP</option>
+                <option value="CAD">🇨🇦 CAD</option>
+                <option value="AUD">🇦🇺 AUD</option>
+                <option value="AED">🇦🇪 AED</option>
+                <option value="SGD">🇸🇬 SGD</option>
+                <option value="JPY">🇯🇵 JPY</option>
+              </select>
+
+              <button type="button" class="btn-swap-curr" id="btnSwapCurrency" title="Swap currencies" onclick="swapCurrencies()" aria-label="Swap currencies">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                  <path d="M7 16V4M7 4L3 8M7 4L11 8M17 8V20M17 20L21 16M17 20L13 16"></path>
+                </svg>
+              </button>
+
+              <select id="conv_to_curr" class="conv-dropdown" aria-label="Convert to currency">
+                <option value="USD">🇺🇸 USD</option>
+                <option value="INR" selected>🇮🇳 INR</option>
+                <option value="EUR">🇪🇺 EUR</option>
+                <option value="GBP">🇬🇧 GBP</option>
+                <option value="CAD">🇨🇦 CAD</option>
+                <option value="AUD">🇦🇺 AUD</option>
+                <option value="AED">🇦🇪 AED</option>
+                <option value="SGD">🇸🇬 SGD</option>
+                <option value="JPY">🇯🇵 JPY</option>
+              </select>
+            </div>
+
+            <!-- Conversion Result Display -->
+            <div class="conv-result-card">
+              <div class="conv-source-label" id="conv_source_label">100 USD =</div>
+              <div class="conv-target-val" id="conv_target_val">₹8,350.00</div>
+              <div class="conv-rate-footer" id="conv_rate_footer">1 USD = 83.50 INR (Benchmark FX Rate)</div>
+            </div>
+
+            <!-- Quick Amount Chips -->
+            <div style="display:flex; gap:0.35rem; justify-content:center;">
+              <button type="button" class="preset-chip" onclick="setConvAmount(50)">50</button>
+              <button type="button" class="preset-chip" onclick="setConvAmount(100)">100</button>
+              <button type="button" class="preset-chip" onclick="setConvAmount(500)">500</button>
+              <button type="button" class="preset-chip" onclick="setConvAmount(1000)">1,000</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sleek High-Converting Affiliate Monetization Card -->
+        <section class="affiliate-card" id="affiliateCard">
+          <div class="aff-card-header">
+            <span class="aff-badge-curated">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="#f59e0b"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              Editor's Recommended Gear
+            </span>
+          </div>
+
+          <div class="aff-filter-bar">
+            <button class="aff-filter-chip active" onclick="filterAffiliateProducts('all', this)">All</button>
+            <button class="aff-filter-chip" onclick="filterAffiliateProducts('finance', this)">📚 Wealth</button>
+            <button class="aff-filter-chip" onclick="filterAffiliateProducts('fitness', this)">⚖️ Fitness</button>
+            <button class="aff-filter-chip" onclick="filterAffiliateProducts('remote', this)">⚡ Remote</button>
+          </div>
+
+          <div class="aff-product-list">
+            <!-- Product 1: Finance Book -->
+            <div class="aff-item-card" data-category="finance">
+              <div class="aff-item-top">
+                <div class="aff-item-icon">📖</div>
+                <div class="aff-item-meta">
+                  <h4>The Psychology of Money</h4>
+                  <div class="aff-rating">★★★★★ <span>4.9 (54k+ reviews)</span></div>
+                </div>
+              </div>
+              <p class="aff-item-desc">Timeless lessons on wealth, compound patience, and financial sanity by Morgan Housel.</p>
+              <div class="aff-price-row">
+                <span class="aff-price">$14.99</span>
+                <span class="aff-prime-tag">✓ Prime Fast Delivery</span>
+              </div>
+              <a href="https://www.amazon.com/dp/0857197681?tag=YOUR_AMAZON_TAG-20" target="_blank" rel="noopener noreferrer nofollow" class="btn-amazon">
+                Check on Amazon ↗
+              </a>
+            </div>
+
+            <!-- Product 2: Fitness Macro Scale -->
+            <div class="aff-item-card" data-category="fitness">
+              <div class="aff-item-top">
+                <div class="aff-item-icon">⚖️</div>
+                <div class="aff-item-meta">
+                  <h4>Precision Digital Macro Scale</h4>
+                  <div class="aff-rating">★★★★★ <span>4.8 (38k+ reviews)</span></div>
+                </div>
+              </div>
+              <p class="aff-item-desc">0.01g ultra-accurate kitchen scale with gram/calorie tracking for precision diet planning.</p>
+              <div class="aff-price-row">
+                <span class="aff-price">$19.99</span>
+                <span class="aff-prime-tag">✓ Best Seller</span>
+              </div>
+              <a href="https://www.amazon.com/dp/B0113UZJE2?tag=YOUR_AMAZON_TAG-20" target="_blank" rel="noopener noreferrer nofollow" class="btn-amazon">
+                Check on Amazon ↗
+              </a>
+            </div>
+
+            <!-- Product 3: Ergonomic Laptop Stand for Freelancers -->
+            <div class="aff-item-card" data-category="remote">
+              <div class="aff-item-top">
+                <div class="aff-item-icon">💻</div>
+                <div class="aff-item-meta">
+                  <h4>Ergonomic Laptop Riser Stand</h4>
+                  <div class="aff-rating">★★★★★ <span>4.9 (19k+ reviews)</span></div>
+                </div>
+              </div>
+              <p class="aff-item-desc">Heavy-duty aluminum stand to prevent neck fatigue during long billable work sprints.</p>
+              <div class="aff-price-row">
+                <span class="aff-price">$24.99</span>
+                <span class="aff-prime-tag">✓ Top Pick</span>
+              </div>
+              <a href="https://www.amazon.com/dp/B07D74DT3B?tag=YOUR_AMAZON_TAG-20" target="_blank" rel="noopener noreferrer nofollow" class="btn-amazon">
+                Check on Amazon ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="aff-disclosure">
+            ⚡ <em>Affiliate Disclosure: As an Amazon Associate, we earn from qualifying purchases at zero additional cost to you.</em>
+          </div>
+        </section>
+
+        <!-- Quick Tips Widget -->
+        <div class="sidebar-widget">
+          <h3 class="widget-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            Pro Advice
+          </h3>
+          <div class="widget-content">
+            <p id="sidebar_dynamic_tip">
+              <strong>Freelancer Rule:</strong> Factor in 25-30% for taxes and unbillable business hours (invoicing, prospecting, admin) to avoid burnout.
+            </p>
+            <ul class="feature-list">
+              <li>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                100% Client-side privacy
+              </li>
+              <li>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Instant live reactivity
+              </li>
+              <li>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Zero dependencies & tracking
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Mini Quick Calculator Tip -->
+        <div class="sidebar-widget" style="background:linear-gradient(135deg, rgba(99,102,241,0.08), rgba(6,182,212,0.04));">
+          <h3 class="widget-title" style="font-size:0.85rem;">
+            <span>💡 Quick Rule of 72</span>
+          </h3>
+          <p style="font-size:0.8rem; color:var(--text-muted);">
+            Divide <strong>72</strong> by your annual interest rate to find roughly how many years it takes for your investment to double! (e.g. 72 / 8% = <strong>9 years</strong>).
+          </p>
+        </div>
+
+      </aside>
+
+    </main>
+
+    <!-- Buy Me a Coffee / UPI Direct Payment Card -->
+    <section class="support-card">
+      <div class="support-text-area">
+        <div class="coffee-avatar">☕</div>
+        <div>
+          <h3>Enjoying these free utilities?</h3>
+          <p>OmniCalc Hub is crafted with zero tracking and 100% free client-side code. Support ongoing server costs with a quick coffee or direct UPI transfer!</p>
+        </div>
+      </div>
+      <div>
+        <button class="btn-icon btn-coffee" style="height:48px; padding:0 1.6rem; font-size:0.95rem;" onclick="openCoffeeModal()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M2,21H20V19H2M20,8H18V5H20A2,2 0 0,1 22,7A2,2 0 0,1 20,8M4,3H18V14A3,3 0 0,1 15,17H7A3,3 0 0,1 4,14V3Z"/>
+          </svg>
+          Support with UPI / Coffee
+        </button>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="hub-footer">
+      <ul class="footer-nav">
+        <li><a href="#panel-freelance" onclick="switchTab('panel-freelance')">Freelance Rate</a></li>
+        <li><a href="#panel-fitness" onclick="switchTab('panel-fitness')">Fitness & Macros</a></li>
+        <li><a href="#panel-savings" onclick="switchTab('panel-savings')">Compound Interest</a></li>
+        <li><a onclick="openLegalModal('about')">About Us</a></li>
+        <li><a onclick="openLegalModal('privacy')">Privacy Policy</a></li>
+        <li><a onclick="openLegalModal('terms')">Terms of Service</a></li>
+        <li><a onclick="openLegalModal('contact')">Contact & Disclaimer</a></li>
+        <li><a onclick="openCoffeeModal()">Support / UPI</a></li>
+      </ul>
+
+      <p class="footer-disclaimer-note">
+        <strong>Editorial & Financial Disclaimer:</strong> OmniCalc Hub produces simulated estimates for educational and self-planning purposes. We are not certified financial advisors, tax attorneys, or registered dietitians. Always verify calculations with licensed professionals before executing significant legal or monetary decisions.
+      </p>
+
+      <p>OmniCalc Hub &copy; <span id="copyrightYear">2026</span>. Built for peak productivity and complete privacy. Hosted on Netlify.</p>
+    </footer>
+
+  </div>
+
+  <!-- ===============================================================
+       UPI & PHONEPE DIRECT INTEGRATION MODAL
+  ================================================================ -->
+  <div id="coffeeModal" class="modal-backdrop" onclick="closeCoffeeModal(event)">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeCoffeeModal()" aria-label="Close modal">&times;</button>
+      <div style="text-align:center;">
+        
+        <div style="width:60px; height:60px; margin:0 auto 0.85rem; border-radius:18px; background:var(--coffee-bg); display:flex; align-items:center; justify-content:center; color:#fff; font-size:1.85rem; box-shadow:var(--coffee-shadow);">
+          ☕
+        </div>
+        <h3 style="font-size:1.35rem; font-weight:800; color:var(--text-main);">Support OmniCalc Hub</h3>
+        <p style="font-size:0.85rem; color:var(--text-muted); margin-top:0.35rem;">
+          Fast direct peer-to-peer donation via PhonePe, Google Pay, Paytm, or BHIM UPI.
+        </p>
+
+        <!-- Tier Selection (INR Currency) -->
+        <div class="tier-options">
+          <div class="tier-card" onclick="selectDonationTier(this, 50, '₹50')">
+            <div class="tier-amount">₹50</div>
+            <div class="tier-desc">Chai ☕</div>
+          </div>
+          <div class="tier-card selected" onclick="selectDonationTier(this, 100, '₹100')">
+            <div class="tier-amount">₹100</div>
+            <div class="tier-desc">Coffee 🥐</div>
+          </div>
+          <div class="tier-card" onclick="selectDonationTier(this, 250, '₹250')">
+            <div class="tier-amount">₹250</div>
+            <div class="tier-desc">Fuel 🚀</div>
+          </div>
+          <div class="tier-card" onclick="selectDonationTier(this, 500, '₹500')">
+            <div class="tier-amount">₹500</div>
+            <div class="tier-desc">Hero 👑</div>
+          </div>
+        </div>
+
+        <!-- Direct Native UPI Deep Link Button (Works on Android & iOS PhonePe / GPay / Paytm) -->
+        <a id="upiPayDirectLink" href="upi://pay?pa=9121823390@ibl&pn=OmniCalcHub&am=100&cu=INR&tn=OmniCalc%20Hub%20Support" class="upi-direct-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+          <span id="upiPayBtnText">Pay ₹100 via UPI App</span>
+        </a>
+
+        <!-- Supported UPI Apps Badges -->
+        <div class="upi-apps-row">
+          <span class="app-pill">📱 PhonePe</span>
+          <span class="app-pill">🌐 Google Pay</span>
+          <span class="app-pill">💳 Paytm</span>
+          <span class="app-pill">🇮🇳 BHIM / CRED</span>
+        </div>
+
+        <!-- Fallback Copyable UPI ID Box for Desktop Users -->
+        <div class="upi-fallback-box">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:0.75rem; font-weight:700; color:var(--text-muted); text-transform:uppercase;">Desktop or Direct UPI ID:</span>
+            <span style="font-size:0.7rem; color:var(--accent-emerald); font-weight:700;">Verified VPA</span>
+          </div>
+          <div class="upi-copy-group">
+            <div class="upi-input-display" id="displayUpiIdText">9121823390@ibl</div>
+            <button class="btn-copy-upi" id="copyUpiBtn" onclick="copyUpiId()">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              Copy
+            </button>
+          </div>
+
+          <!-- Dynamic QR Code for Quick Scanning from Desktop Screen -->
+          <div style="text-align:center; margin-top:0.4rem;">
+            <span style="font-size:0.72rem; color:var(--text-muted);">Or scan with any mobile UPI app:</span>
+            <div class="qr-container">
+              <img id="upiQrCodeImg" src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=upi%3A%2F%2Fpay%3Fpa%3D9121823390%40ibl%26pn%3DOmniCalcHub%26am%3D100%26cu%3DINR%26tn%3DOmniCalc%2520Hub%2520Support" alt="Scan to pay via UPI" width="140" height="140">
+            </div>
+          </div>
+        </div>
+
+        <p style="font-size:0.72rem; color:var(--text-dim); margin-top:0.85rem;">
+          Zero processing fees. 100% of contributions fuel server bandwidth & new tools.
+        </p>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===============================================================
+       LEGAL COMPLIANCE MODAL (AdSense Approval Ready)
+  ================================================================ -->
+  <div id="legalModal" class="modal-backdrop" onclick="closeLegalModal(event)">
+    <div class="modal-card modal-lg" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeLegalModal()" aria-label="Close modal">&times;</button>
+      
+      <div class="legal-tabs">
+        <button class="legal-tab-btn active" data-tab="privacy" onclick="switchLegalTab('privacy')">Privacy Policy</button>
+        <button class="legal-tab-btn" data-tab="terms" onclick="switchLegalTab('terms')">Terms of Service</button>
+        <button class="legal-tab-btn" data-tab="about" onclick="switchLegalTab('about')">About Us</button>
+        <button class="legal-tab-btn" data-tab="contact" onclick="switchLegalTab('contact')">Contact & Disclaimer</button>
+      </div>
+
+      <div class="legal-body">
+
+        <!-- Privacy Policy Pane -->
+        <div id="legal-pane-privacy" class="legal-tab-pane active">
+          <h3>Privacy Policy</h3>
+          <p><em>Last Updated: October 2026</em></p>
+          <p>
+            At OmniCalc Hub (accessible from https://omnicalchub.netlify.app/), the privacy of our visitors is of paramount importance. This document details the types of information gathered and how it is protected.
+          </p>
+
+          <h3>1. Zero Data Transmission / Client-Side Computing</h3>
+          <p>
+            All calculation engines (Freelance Rate, Fitness Macros, and Compound Interest) execute <strong>100% client-side inside your web browser</strong> using pure JavaScript. We do not transmit, log, or store your financial numbers, body weight, salary goals, or investment figures on any external server or database.
+          </p>
+
+          <h3>2. Google AdSense & DoubleClick DART Cookies</h3>
+          <p>
+            Google is a third-party vendor on our site. It uses cookies, known as DART cookies, to serve ads to our site visitors based upon their visit to this website and other websites on the internet.
+          </p>
+          <ul>
+            <li>Third party vendors, including Google, use cookies to serve ads based on a user's prior visits to your website or other websites.</li>
+            <li>Google's use of advertising cookies enables it and its partners to serve ads to users based on their visit to your sites and/or other sites on the Internet.</li>
+            <li>Users may opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer" style="color:var(--accent-indigo);">Google Ads Settings</a> or by visiting <a href="https://www.aboutads.info" target="_blank" rel="noopener noreferrer" style="color:var(--accent-indigo);">www.aboutads.info</a>.</li>
+          </ul>
+
+          <h3>3. Amazon Associates Affiliate Disclosure</h3>
+          <p>
+            OmniCalc Hub is a participant in the Amazon Services LLC Associates Program, an affiliate advertising program designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.com. When you click through our affiliate links, we may earn an affiliate commission at no additional cost to you.
+          </p>
+
+          <h3>4. LocalStorage Usage</h3>
+          <p>
+            We use browser LocalStorage exclusively for maintaining your visual theme preference (<code>omni_theme</code>: light or dark mode). No personal identifying details are ever recorded in LocalStorage.
+          </p>
+
+          <h3>5. Contact for Privacy Inquiries</h3>
+          <p>
+            If you have questions regarding this Privacy Policy or wish to exercise GDPR / CCPA consumer privacy rights, contact us at: <code>support@omnicalchub.com</code>.
+          </p>
+        </div>
+
+        <!-- Terms of Service Pane -->
+        <div id="legal-pane-terms" class="legal-tab-pane">
+          <h3>Terms of Service</h3>
+          <p><em>Last Updated: October 2026</em></p>
+          <p>
+            By accessing and utilizing OmniCalc Hub, you agree to comply with and be bound by the following terms and conditions of use.
+          </p>
+
+          <h3>1. Computational Estimates Only (No Professional Advice)</h3>
+          <p>
+            The tools, estimations, calculators, and projections provided on OmniCalc Hub are developed strictly for educational, informational, and personal budgeting simulations.
+          </p>
+          <ul>
+            <li><strong>Financial Calculations:</strong> Compound interest and hourly rates do not consider personal tax status, sudden market swings, account fees, or inflation fluctuations.</li>
+            <li><strong>Health & Nutrition:</strong> BMR and macronutrient breakdowns rely on mathematical models (Mifflin-St Jeor formula) and should not replace personalized medical advice from registered physicians or licensed dietitians.</li>
+          </ul>
+
+          <h3>2. Intellectual Property Rights</h3>
+          <p>
+            All website UI components, branding, styling, visual animations, and original JavaScript code are the intellectual property of OmniCalc Hub. You may not duplicate, reverse engineer, or redistribute our software for commercial resale without prior written authorization.
+          </p>
+
+          <h3>3. Limitation of Liability</h3>
+          <p>
+            In no event shall OmniCalc Hub, its developers, or affiliates be liable for any financial losses, career choices, contract disputes, dietary complications, or indirect damages arising out of the use or inability to use our calculation utilities.
+          </p>
+        </div>
+
+        <!-- About Us Pane -->
+        <div id="legal-pane-about" class="legal-tab-pane">
+          <h3>About OmniCalc Hub</h3>
+          <p>
+            OmniCalc Hub was engineered to solve a common frustration: modern online calculators are often bogged down by intrusive paywalls, sluggish frameworks, and privacy-invasive user tracking.
+          </p>
+          <p>
+            We built OmniCalc Hub with three foundational pillars:
+          </p>
+          <ul>
+            <li><strong>Client-Side Speed:</strong> Zero API roundtrips. Sliders and inputs update instantly with 60 FPS visual smoothness.</li>
+            <li><strong>Strict Privacy:</strong> Your sensitive financial metrics and health biometrics never touch a remote server.</li>
+            <li><strong>Precision Formulas:</strong> We utilize academically validated calculation models:
+              <ul>
+                <li><em>Freelance Engine:</em> True Billable Capacity and overhead absorption mathematics.</li>
+                <li><em>Nutrition Engine:</em> Mifflin-St Jeor BMR equation paired with 4/4/9 kcal/g macronutrient density.</li>
+                <li><em>Compounding Engine:</em> Periodic cash-flow compound annuity mathematics.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Contact & Disclaimer Pane -->
+        <div id="legal-pane-contact" class="legal-tab-pane">
+          <h3>Contact & Support</h3>
+          <p>
+            Have an idea for a new calculator? Found a calculation discrepancy or edge case? We welcome feedback from our global user community.
+          </p>
+          <div style="background:var(--glass-surface-alt); border:1px solid var(--glass-border); border-radius:var(--radius-md); padding:1.25rem; margin:1rem 0;">
+            <p><strong>Official Inquiries:</strong> <code>support@omnicalchub.com</code></p>
+            <p><strong>Response SLA:</strong> We typically review and respond to inquiries within 24 to 48 business hours.</p>
+            <p><strong>Bug Bounty & Corrections:</strong> If you identify mathematical errors or mobile display glitches, please attach device specs and screenshot context.</p>
+          </div>
+          <p style="font-size:0.8rem; color:var(--text-dim);">
+            OmniCalc Hub is an independent utility software project.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Toast Notification -->
+  <div id="toastNotification" class="toast-pill">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+    <span id="toastMessage">Summary copied to clipboard!</span>
+  </div>
+
+  <!-- ===============================================================
+       PURE VANILLA JAVASCRIPT LOGIC (Zero Dependencies)
+  ================================================================ -->
+  <script>
+    /* -------------------------------------------------------------
+       1. GLOBAL CONFIGURATION, THEME & TOAST SYSTEM
+    -------------------------------------------------------------- */
+    // Configurable UPI & Monetization Settings
+    const MONETIZATION_CONFIG = {
+      upiVpa: '9121823390@ibl', // Verified active UPI VPA
+      payeeName: 'OmniCalcHub',
+      defaultAmount: 100
+    };
+
+    let selectedDonationAmount = MONETIZATION_CONFIG.defaultAmount;
+
+    const currentYear = new Date().getFullYear();
+    document.getElementById('copyrightYear').textContent = currentYear;
+
+    // Theme Management
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    const themeIconSun = document.getElementById('themeIconSun');
+    const themeIconMoon = document.getElementById('themeIconMoon');
+    const themeLabelText = document.getElementById('themeLabelText');
+
+    function applyTheme(theme) {
+      document.body.setAttribute('data-theme', theme);
+      if (theme === 'light') {
+        themeIconSun.style.display = 'none';
+        themeIconMoon.style.display = 'block';
+        themeLabelText.textContent = 'Dark';
+      } else {
+        themeIconSun.style.display = 'block';
+        themeIconMoon.style.display = 'none';
+        themeLabelText.textContent = 'Light';
+      }
+      try {
+        localStorage.setItem('omni_theme', theme);
+      } catch (e) {}
+    }
+
+    // Initialize Theme
+    const savedTheme = (function() {
+      try {
+        return localStorage.getItem('omni_theme') || 'dark';
+      } catch (e) {
+        return 'dark';
+      }
+    })();
+    applyTheme(savedTheme);
+
+    themeToggleBtn.addEventListener('click', () => {
+      const isDark = document.body.getAttribute('data-theme') === 'dark';
+      applyTheme(isDark ? 'light' : 'dark');
+    });
+
+    // Tab Switching
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.calculator-panel');
+    const sidebarDynamicTip = document.getElementById('sidebar_dynamic_tip');
+
+    const tips = {
+      'panel-freelance': '<strong>Freelancer Rule:</strong> Factor in 25-30% for taxes and unbillable business hours (invoicing, prospecting, admin) to avoid burnout.',
+      'panel-fitness': '<strong>Nutrition Tip:</strong> Prioritize 1.6g - 2.2g of protein per kg of bodyweight to preserve lean muscle during a caloric deficit.',
+      'panel-savings': '<strong>Compound Interest Tip:</strong> Starting 5 years earlier often yields more total returns than doubling your monthly deposits later on!'
+    };
+
+    function switchTab(targetId) {
+      tabButtons.forEach(btn => {
+        const isActive = btn.getAttribute('data-target') === targetId;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      });
+
+      tabPanels.forEach(panel => {
+        if (panel.id === targetId) {
+          panel.classList.add('active');
+        } else {
+          panel.classList.remove('active');
+        }
+      });
+
+      if (tips[targetId]) {
+        sidebarDynamicTip.innerHTML = tips[targetId];
+      }
+    }
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-target');
+        switchTab(target);
+      });
+    });
+
+    // Toast Manager
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toastNotification');
+      const text = document.getElementById('toastMessage');
+      text.textContent = message;
+      toast.classList.add('show');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+
+    /* -------------------------------------------------------------
+       GLOBAL CURRENCY SYSTEM & CONVERTER
+    -------------------------------------------------------------- */
+    const CURRENCY_CONFIG = {
+      INR: { symbol: '₹', code: 'INR', locale: 'en-IN', rate: 83.5, flag: '🇮🇳', name: 'Indian Rupee' },
+      USD: { symbol: '$', code: 'USD', locale: 'en-US', rate: 1.0, flag: '🇺🇸', name: 'US Dollar' },
+      EUR: { symbol: '€', code: 'EUR', locale: 'de-DE', rate: 0.92, flag: '🇪🇺', name: 'Euro' },
+      GBP: { symbol: '£', code: 'GBP', locale: 'en-GB', rate: 0.79, flag: '🇬🇧', name: 'British Pound' },
+      CAD: { symbol: 'CA$', code: 'CAD', locale: 'en-CA', rate: 1.36, flag: '🇨🇦', name: 'Canadian Dollar' },
+      AUD: { symbol: 'AU$', code: 'AUD', locale: 'en-AU', rate: 1.52, flag: '🇦🇺', name: 'Australian Dollar' },
+      AED: { symbol: 'AED ', code: 'AED', locale: 'en-AE', rate: 3.67, flag: '🇦🇪', name: 'UAE Dirham' },
+      SGD: { symbol: 'S$', code: 'SGD', locale: 'en-SG', rate: 1.34, flag: '🇸🇬', name: 'Singapore Dollar' },
+      JPY: { symbol: '¥', code: 'JPY', locale: 'ja-JP', rate: 155.0, flag: '🇯🇵', name: 'Japanese Yen' }
+    };
+
+    let activeGlobalCurrency = (function() {
+      try {
+        return localStorage.getItem('omni_currency') || 'INR';
+      } catch (e) {
+        return 'INR';
+      }
+    })();
+
+    function changeGlobalCurrency(currCode, silent = false) {
+      activeGlobalCurrency = currCode;
+      try {
+        localStorage.setItem('omni_currency', currCode);
+      } catch (e) {}
+
+      const curr = CURRENCY_CONFIG[currCode] || CURRENCY_CONFIG.INR;
+
+      // Update input prefix symbols across the interface
+      document.querySelectorAll('.input-prefix').forEach(el => {
+        if (el.id !== 'conv_from_symbol') {
+          el.textContent = curr.symbol;
+        }
+      });
+
+      // Update dropdown selection if needed
+      const sel = document.getElementById('globalCurrencySelect');
+      if (sel) sel.value = currCode;
+
+      // Recalculate calculators to update formatted output values
+      calcFreelance();
+      calcSavings();
+      if (!silent) {
+        showToast(`Switched currency to ${curr.name} (${curr.symbol})`);
+      }
+    }
+
+    // Dynamic Currency Formatter for outputs
+    function fmtCur(num) {
+      const curr = CURRENCY_CONFIG[activeGlobalCurrency] || CURRENCY_CONFIG.INR;
+      return curr.symbol + Math.round(num).toLocaleString(curr.locale);
+    }
+
+    // Sidebar Currency Converter Logic
+    const conv_amount = document.getElementById('conv_amount');
+    const conv_from_curr = document.getElementById('conv_from_curr');
+    const conv_to_curr = document.getElementById('conv_to_curr');
+    const conv_from_symbol = document.getElementById('conv_from_symbol');
+    const conv_source_label = document.getElementById('conv_source_label');
+    const conv_target_val = document.getElementById('conv_target_val');
+    const conv_rate_footer = document.getElementById('conv_rate_footer');
+
+    function runCurrencyConversion() {
+      if (!conv_amount || !conv_from_curr || !conv_to_curr) return;
+      const amount = parseFloat(conv_amount.value) || 0;
+      const fromCode = conv_from_curr.value;
+      const toCode = conv_to_curr.value;
+
+      const fromCfg = CURRENCY_CONFIG[fromCode] || CURRENCY_CONFIG.USD;
+      const toCfg = CURRENCY_CONFIG[toCode] || CURRENCY_CONFIG.INR;
+
+      if (conv_from_symbol) conv_from_symbol.textContent = fromCfg.symbol;
+
+      const converted = (amount / fromCfg.rate) * toCfg.rate;
+      const pairRate = (1 / fromCfg.rate) * toCfg.rate;
+
+      if (conv_source_label) conv_source_label.textContent = `${amount.toLocaleString(fromCfg.locale)} ${fromCode} =`;
+      if (conv_target_val) conv_target_val.textContent = `${toCfg.symbol}${converted.toLocaleString(toCfg.locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      if (conv_rate_footer) conv_rate_footer.textContent = `1 ${fromCode} = ${pairRate.toFixed(4)} ${toCode} (Benchmark FX Rate)`;
+    }
+
+    function swapCurrencies() {
+      if (!conv_from_curr || !conv_to_curr) return;
+      const temp = conv_from_curr.value;
+      conv_from_curr.value = conv_to_curr.value;
+      conv_to_curr.value = temp;
+      runCurrencyConversion();
+    }
+
+    function setConvAmount(val) {
+      if (conv_amount) {
+        conv_amount.value = val;
+        runCurrencyConversion();
+      }
+    }
+
+    if (conv_amount && conv_from_curr && conv_to_curr) {
+      conv_amount.addEventListener('input', runCurrencyConversion);
+      conv_from_curr.addEventListener('change', runCurrencyConversion);
+      conv_to_curr.addEventListener('change', runCurrencyConversion);
+    }
+
+    /* -------------------------------------------------------------
+       2. FREELANCE HOURLY RATE CALCULATOR
+    -------------------------------------------------------------- */
+    const fl_income = document.getElementById('fl_income');
+    const fl_income_range = document.getElementById('fl_income_range');
+    const fl_expenses = document.getElementById('fl_expenses');
+    const fl_expenses_range = document.getElementById('fl_expenses_range');
+    const fl_hours = document.getElementById('fl_hours');
+    const fl_hours_range = document.getElementById('fl_hours_range');
+    const fl_vacation = document.getElementById('fl_vacation');
+    const fl_vacation_range = document.getElementById('fl_vacation_range');
+    const fl_tax = document.getElementById('fl_tax');
+    const fl_tax_range = document.getElementById('fl_tax_range');
+
+    function bindSliderPair(inputEl, rangeEl, callback) {
+      inputEl.addEventListener('input', () => {
+        rangeEl.value = inputEl.value;
+        callback();
+      });
+      rangeEl.addEventListener('input', () => {
+        inputEl.value = rangeEl.value;
+        callback();
+      });
+    }
+
+    bindSliderPair(fl_income, fl_income_range, calcFreelance);
+    bindSliderPair(fl_expenses, fl_expenses_range, calcFreelance);
+    bindSliderPair(fl_hours, fl_hours_range, calcFreelance);
+    bindSliderPair(fl_vacation, fl_vacation_range, calcFreelance);
+    bindSliderPair(fl_tax, fl_tax_range, calcFreelance);
+
+    function calcFreelance() {
+      const netTarget = Math.max(0, parseFloat(fl_income.value) || 0);
+      const monthlyExp = Math.max(0, parseFloat(fl_expenses.value) || 0);
+      const billableHrsPerWk = Math.max(1, parseFloat(fl_hours.value) || 1);
+      const vacationWks = Math.min(51, Math.max(0, parseFloat(fl_vacation.value) || 0));
+      const taxRate = Math.min(90, Math.max(0, parseFloat(fl_tax.value) || 0)) / 100;
+
+      // 1. Annual Business Expenses
+      const annualExp = monthlyExp * 12;
+
+      // 2. Gross Income needed to net target:
+      const grossIncomeNeeded = taxRate < 1 ? netTarget / (1 - taxRate) : netTarget;
+      const taxAmount = grossIncomeNeeded - netTarget;
+
+      // 3. Total Gross Revenue Needed = Gross Income + Business Overhead
+      const totalGrossRevenue = grossIncomeNeeded + annualExp;
+
+      // 4. Billable Hours Available
+      const workingWeeks = Math.max(1, 52 - vacationWks);
+      const annualBillableHours = workingWeeks * billableHrsPerWk;
+
+      // 5. Hourly Rate & Derivatives
+      const hourlyRate = annualBillableHours > 0 ? (totalGrossRevenue / annualBillableHours) : 0;
+      const dayRate = hourlyRate * 8;
+      const monthlyGross = totalGrossRevenue / 12;
+
+      // Render Outputs
+      document.getElementById('fl_out_hourly').textContent = fmtCur(hourlyRate);
+      document.getElementById('fl_out_day').textContent = fmtCur(dayRate);
+      document.getElementById('fl_out_monthly').textContent = fmtCur(monthlyGross);
+      document.getElementById('fl_out_annual_hrs').textContent = Math.round(annualBillableHours).toLocaleString() + ' hrs';
+      document.getElementById('fl_out_gross').textContent = fmtCur(totalGrossRevenue);
+
+      // Allocation Visuals
+      if (totalGrossRevenue > 0) {
+        const pctNet = Math.round((netTarget / totalGrossRevenue) * 100);
+        const pctTax = Math.round((taxAmount / totalGrossRevenue) * 100);
+        const pctExp = Math.max(1, 100 - pctNet - pctTax);
+
+        document.getElementById('fl_bar_income').style.width = pctNet + '%';
+        document.getElementById('fl_bar_tax').style.width = pctTax + '%';
+        document.getElementById('fl_bar_expenses').style.width = pctExp + '%';
+
+        document.getElementById('fl_pct_income').textContent = pctNet + '%';
+        document.getElementById('fl_pct_tax').textContent = pctTax + '%';
+        document.getElementById('fl_pct_expenses').textContent = pctExp + '%';
+      }
+    }
+
+    function applyFreelancePreset(inc, exp, hrs, vac, tax) {
+      fl_income.value = fl_income_range.value = inc;
+      fl_expenses.value = fl_expenses_range.value = exp;
+      fl_hours.value = fl_hours_range.value = hrs;
+      fl_vacation.value = fl_vacation_range.value = vac;
+      fl_tax.value = fl_tax_range.value = tax;
+      calcFreelance();
+      showToast('Loaded freelance preset!');
+    }
+
+    function resetFreelance() {
+      applyFreelancePreset(85000, 450, 25, 4, 25);
+    }
+
+    function copyFreelanceSummary() {
+      const hourly = document.getElementById('fl_out_hourly').textContent;
+      const day = document.getElementById('fl_out_day').textContent;
+      const monthly = document.getElementById('fl_out_monthly').textContent;
+      const gross = document.getElementById('fl_out_gross').textContent;
+      const hrs = document.getElementById('fl_out_annual_hrs').textContent;
+
+      const summary = `OmniCalc Freelance Rate Summary:\n` +
+        `• Minimum Hourly Rate: ${hourly}/hr\n` +
+        `• Day Rate (8h eq): ${day}\n` +
+        `• Monthly Gross Target: ${monthly}/mo\n` +
+        `• Total Annual Gross Needed: ${gross}\n` +
+        `• Working Hours: ${hrs}/year\n` +
+        `Calculated via OmniCalc Hub.`;
+
+      navigator.clipboard.writeText(summary).then(() => {
+        showToast('Freelance summary copied to clipboard!');
+      }).catch(() => {
+        showToast('Copied summary!');
+      });
+    }
+
+    /* -------------------------------------------------------------
+       3. FITNESS & DAILY MACRO CALCULATOR
+    -------------------------------------------------------------- */
+    const fit_gender_radios = document.querySelectorAll('input[name="fit_gender"]');
+    const fit_age = document.getElementById('fit_age');
+    const fit_weight = document.getElementById('fit_weight');
+    const fit_height = document.getElementById('fit_height');
+    const fit_height_range = document.getElementById('fit_height_range');
+    const fit_height_feet = document.getElementById('fit_height_feet');
+    const fit_activity = document.getElementById('fit_activity');
+    const fit_goal = document.getElementById('fit_goal');
+    const fit_macro_pref = document.getElementById('fit_macro_pref');
+
+    bindSliderPair(fit_height, fit_height_range, () => {
+      updateHeightInFeet();
+      calcFitness();
+    });
+
+    function updateHeightInFeet() {
+      const cm = parseFloat(fit_height.value) || 0;
+      const totalInches = cm / 2.54;
+      const feet = Math.floor(totalInches / 12);
+      const inches = Math.round(totalInches % 12);
+      fit_height_feet.textContent = `~${feet} ft ${inches} in`;
+    }
+
+    [fit_age, fit_weight, fit_activity, fit_goal, fit_macro_pref].forEach(el => {
+      el.addEventListener('input', calcFitness);
+    });
+
+    fit_gender_radios.forEach(radio => {
+      radio.addEventListener('change', calcFitness);
+    });
+
+    function calcFitness() {
+      const gender = document.querySelector('input[name="fit_gender"]:checked').value;
+      const age = Math.max(10, parseFloat(fit_age.value) || 25);
+      const weightKg = Math.max(20, parseFloat(fit_weight.value) || 70);
+      const heightCm = Math.max(90, parseFloat(fit_height.value) || 175);
+      const activityMult = parseFloat(fit_activity.value) || 1.55;
+      const goalKey = fit_goal.value;
+      const macroPref = fit_macro_pref.value;
+
+      // Basal Metabolic Rate (Mifflin-St Jeor)
+      let bmr = (10 * weightKg) + (6.25 * heightCm) - (5 * age);
+      if (gender === 'male') {
+        bmr += 5;
+      } else {
+        bmr -= 161;
+      }
+
+      // Total Daily Energy Expenditure (TDEE)
+      const tdee = bmr * activityMult;
+
+      // Caloric Adjustment
+      let calorieMultiplier = 1.0;
+      let goalDescription = 'Maintenance level to preserve your current physique.';
+
+      if (goalKey === 'cut_agg') {
+        calorieMultiplier = 0.80;
+        goalDescription = 'Aggressive 20% deficit for rapid, focused fat burn.';
+      } else if (goalKey === 'cut_mild') {
+        calorieMultiplier = 0.88;
+        goalDescription = 'Moderate 12% deficit for steady, muscle-preserving fat loss.';
+      } else if (goalKey === 'maintain') {
+        calorieMultiplier = 1.0;
+        goalDescription = 'Maintenance level to preserve weight and body composition.';
+      } else if (goalKey === 'bulk_lean') {
+        calorieMultiplier = 1.10;
+        goalDescription = 'Lean 10% surplus optimized for muscle synthesis with minimal fat.';
+      } else if (goalKey === 'bulk_agg') {
+        calorieMultiplier = 1.18;
+        goalDescription = 'High energy 18% surplus for heavy mass and strength building.';
+      }
+
+      const targetCalories = Math.round(tdee * calorieMultiplier);
+
+      // Macro Distribution
+      let proteinPct = 0.30;
+      let carbPct = 0.40;
+      let fatPct = 0.30;
+
+      if (macroPref === 'high_protein') {
+        proteinPct = 0.35;
+        carbPct = 0.40;
+        fatPct = 0.25;
+      } else if (macroPref === 'low_carb') {
+        proteinPct = 0.35;
+        carbPct = 0.20;
+        fatPct = 0.45;
+      } else if (macroPref === 'keto') {
+        proteinPct = 0.25;
+        carbPct = 0.05;
+        fatPct = 0.70;
+      }
+
+      const proteinCal = targetCalories * proteinPct;
+      const carbsCal = targetCalories * carbPct;
+      const fatCal = targetCalories * fatPct;
+
+      const proteinGrams = Math.round(proteinCal / 4);
+      const carbsGrams = Math.round(carbsCal / 4);
+      const fatGrams = Math.round(fatCal / 9);
+
+      // BMI & Water Intake
+      const heightM = heightCm / 100;
+      const bmi = weightKg / (heightM * heightM);
+      let bmiCategory = 'Normal';
+      if (bmi < 18.5) bmiCategory = 'Underweight';
+      else if (bmi < 25) bmiCategory = 'Normal';
+      else if (bmi < 30) bmiCategory = 'Overweight';
+      else bmiCategory = 'Obese';
+
+      const waterLiters = (weightKg * 0.035).toFixed(1);
+
+      // Render Outputs
+      document.getElementById('fit_out_calories').textContent = targetCalories.toLocaleString();
+      document.getElementById('fit_out_goal_label').textContent = goalDescription;
+
+      document.getElementById('fit_out_protein').textContent = proteinGrams + 'g';
+      document.getElementById('fit_out_protein_cal').textContent = Math.round(proteinCal) + ' kcal';
+
+      document.getElementById('fit_out_carbs').textContent = carbsGrams + 'g';
+      document.getElementById('fit_out_carbs_cal').textContent = Math.round(carbsCal) + ' kcal';
+
+      document.getElementById('fit_out_fat').textContent = fatGrams + 'g';
+      document.getElementById('fit_out_fat_cal').textContent = Math.round(fatCal) + ' kcal';
+
+      document.getElementById('fit_out_bmr').textContent = Math.round(bmr).toLocaleString() + ' kcal';
+      document.getElementById('fit_out_tdee').textContent = Math.round(tdee).toLocaleString() + ' kcal';
+      document.getElementById('fit_out_bmi').innerHTML = `${bmi.toFixed(1)} <span style="font-size:0.75rem; font-weight:normal;" id="fit_out_bmi_status">(${bmiCategory})</span>`;
+      document.getElementById('fit_out_water').textContent = `${waterLiters} Liters`;
+
+      // Update Stacked Bar
+      document.getElementById('fit_bar_p').style.width = Math.round(proteinPct * 100) + '%';
+      document.getElementById('fit_bar_c').style.width = Math.round(carbPct * 100) + '%';
+      document.getElementById('fit_bar_f').style.width = Math.round(fatPct * 100) + '%';
+
+      document.getElementById('fit_pct_p').textContent = Math.round(proteinPct * 100) + '%';
+      document.getElementById('fit_pct_c').textContent = Math.round(carbPct * 100) + '%';
+      document.getElementById('fit_pct_f').textContent = Math.round(fatPct * 100) + '%';
+    }
+
+    function applyFitnessPreset(gender, age, weight, height, activity, goal) {
+      document.querySelector(`input[name="fit_gender"][value="${gender}"]`).checked = true;
+      fit_age.value = age;
+      fit_weight.value = weight;
+      fit_height.value = fit_height_range.value = height;
+      updateHeightInFeet();
+      fit_activity.value = activity;
+      fit_goal.value = goal;
+      calcFitness();
+      showToast('Loaded fitness preset!');
+    }
+
+    function resetFitness() {
+      applyFitnessPreset('male', 28, 75, 176, '1.55', 'maintain');
+      fit_macro_pref.value = 'balanced';
+      calcFitness();
+    }
+
+    function copyFitnessSummary() {
+      const cal = document.getElementById('fit_out_calories').textContent;
+      const p = document.getElementById('fit_out_protein').textContent;
+      const c = document.getElementById('fit_out_carbs').textContent;
+      const f = document.getElementById('fit_out_fat').textContent;
+      const tdee = document.getElementById('fit_out_tdee').textContent;
+      const water = document.getElementById('fit_out_water').textContent;
+
+      const summary = `OmniCalc Nutrition & Macro Targets:\n` +
+        `• Target Daily Calories: ${cal} kcal\n` +
+        `• Protein: ${p} (${document.getElementById('fit_out_protein_cal').textContent})\n` +
+        `• Carbohydrates: ${c} (${document.getElementById('fit_out_carbs_cal').textContent})\n` +
+        `• Fats: ${f} (${document.getElementById('fit_out_fat_cal').textContent})\n` +
+        `• Estimated Maintenance TDEE: ${tdee}\n` +
+        `• Recommended Water Intake: ${water}/day\n` +
+        `Calculated via OmniCalc Hub.`;
+
+      navigator.clipboard.writeText(summary).then(() => {
+        showToast('Nutrition targets copied to clipboard!');
+      }).catch(() => {
+        showToast('Copied targets!');
+      });
+    }
+
+    /* -------------------------------------------------------------
+       4. SAVINGS & COMPOUND INTEREST CALCULATOR
+    -------------------------------------------------------------- */
+    const sav_initial = document.getElementById('sav_initial');
+    const sav_initial_range = document.getElementById('sav_initial_range');
+    const sav_monthly = document.getElementById('sav_monthly');
+    const sav_monthly_range = document.getElementById('sav_monthly_range');
+    const sav_rate = document.getElementById('sav_rate');
+    const sav_rate_range = document.getElementById('sav_rate_range');
+    const sav_years = document.getElementById('sav_years');
+    const sav_years_range = document.getElementById('sav_years_range');
+    const sav_freq_radios = document.querySelectorAll('input[name="sav_freq"]');
+
+    bindSliderPair(sav_initial, sav_initial_range, calcSavings);
+    bindSliderPair(sav_monthly, sav_monthly_range, calcSavings);
+    bindSliderPair(sav_rate, sav_rate_range, calcSavings);
+    bindSliderPair(sav_years, sav_years_range, calcSavings);
+
+    sav_freq_radios.forEach(radio => {
+      radio.addEventListener('change', calcSavings);
+    });
+
+    function calcFutureValueAtYear(P, PMT, annualRateDecimal, compoundFreq, years) {
+      const n = compoundFreq;
+      const t = years;
+      const r = annualRateDecimal;
+
+      if (r === 0) {
+        return P + (PMT * 12 * t);
+      }
+
+      // FV of Initial Principal: P * (1 + r/n)^(n*t)
+      const fvPrincipal = P * Math.pow(1 + (r / n), n * t);
+
+      // FV of periodic monthly deposits
+      const i = r / n;
+      const totalCompPeriods = n * t;
+
+      let fvContributions = 0;
+      if (n === 12) {
+        fvContributions = PMT * ((Math.pow(1 + i, totalCompPeriods) - 1) / i);
+      } else {
+        const effMonthlyRate = Math.pow(1 + (r / n), n / 12) - 1;
+        const totalMonths = t * 12;
+        fvContributions = PMT * ((Math.pow(1 + effMonthlyRate, totalMonths) - 1) / effMonthlyRate);
+      }
+
+      return fvPrincipal + fvContributions;
+    }
+
+    function calcSavings() {
+      const P = Math.max(0, parseFloat(sav_initial.value) || 0);
+      const PMT = Math.max(0, parseFloat(sav_monthly.value) || 0);
+      const ratePct = Math.max(0, parseFloat(sav_rate.value) || 0);
+      const years = Math.max(1, parseFloat(sav_years.value) || 1);
+      const freq = parseFloat(document.querySelector('input[name="sav_freq"]:checked').value) || 12;
+
+      const annualRateDecimal = ratePct / 100;
+      const totalFutureValue = calcFutureValueAtYear(P, PMT, annualRateDecimal, freq, years);
+      const totalPrincipalInvested = P + (PMT * 12 * years);
+      const totalInterestEarned = Math.max(0, totalFutureValue - totalPrincipalInvested);
+
+      const multiplier = totalPrincipalInvested > 0 ? (totalFutureValue / totalPrincipalInvested).toFixed(2) : '1.00';
+      const interestRatioPct = totalFutureValue > 0 ? ((totalInterestEarned / totalFutureValue) * 100).toFixed(1) : 0;
+      const principalRatioPct = (100 - parseFloat(interestRatioPct)).toFixed(1);
+
+      // Render Outputs
+      document.getElementById('sav_out_total').textContent = fmtCur(totalFutureValue);
+      document.getElementById('sav_out_principal').textContent = fmtCur(totalPrincipalInvested);
+      document.getElementById('sav_out_interest').textContent = fmtCur(totalInterestEarned);
+      document.getElementById('sav_out_multiplier').textContent = multiplier + 'x';
+      document.getElementById('sav_out_interest_pct').textContent = interestRatioPct + '%';
+
+      // Update Stacked Bar
+      document.getElementById('sav_bar_principal').style.width = principalRatioPct + '%';
+      document.getElementById('sav_bar_interest').style.width = interestRatioPct + '%';
+      document.getElementById('sav_ratio_text').textContent = `${Math.round(principalRatioPct)}% Principal / ${Math.round(interestRatioPct)}% Interest`;
+
+      // Timeline Milestones
+      renderMilestones(P, PMT, annualRateDecimal, freq, years);
+    }
+
+    function renderMilestones(P, PMT, r, freq, totalYears) {
+      const container = document.getElementById('sav_milestones_row');
+      container.innerHTML = '';
+
+      const checkYears = [];
+      if (totalYears <= 5) {
+        for (let y = 1; y <= totalYears; y++) checkYears.push(y);
+      } else {
+        checkYears.push(1);
+        const mid = Math.round(totalYears / 2);
+        if (mid !== 1 && mid !== totalYears) checkYears.push(mid);
+        if (totalYears >= 10 && !checkYears.includes(5) && totalYears > 6) checkYears.splice(1, 0, Math.min(5, mid - 1));
+        if (!checkYears.includes(totalYears)) checkYears.push(totalYears);
+      }
+
+      const uniqueYears = Array.from(new Set(checkYears)).sort((a,b)=>a-b).slice(-4);
+
+      uniqueYears.forEach(y => {
+        const fv = calcFutureValueAtYear(P, PMT, r, freq, y);
+        const col = document.createElement('div');
+        col.style.display = 'flex';
+        col.style.flexDirection = 'column';
+        col.style.gap = '2px';
+        col.innerHTML = `
+          <span style="color:var(--text-muted); font-size:0.7rem; font-weight:600;">Year ${y}</span>
+          <span style="font-weight:700; color:var(--text-main); font-size:0.85rem;">${fmtCur(fv)}</span>
+        `;
+        container.appendChild(col);
+      });
+    }
+
+    function applySavingsPreset(initial, monthly, rate, years) {
+      sav_initial.value = sav_initial_range.value = initial;
+      sav_monthly.value = sav_monthly_range.value = monthly;
+      sav_rate.value = sav_rate_range.value = rate;
+      sav_years.value = sav_years_range.value = years;
+      calcSavings();
+      showToast('Loaded savings preset!');
+    }
+
+    function resetSavings() {
+      applySavingsPreset(5000, 400, 8, 10);
+    }
+
+    function copySavingsSummary() {
+      const total = document.getElementById('sav_out_total').textContent;
+      const principal = document.getElementById('sav_out_principal').textContent;
+      const interest = document.getElementById('sav_out_interest').textContent;
+      const mult = document.getElementById('sav_out_multiplier').textContent;
+      const years = sav_years.value;
+
+      const summary = `OmniCalc Compound Interest Projection (${years} Years):\n` +
+        `• Future Total Portfolio: ${total}\n` +
+        `• Total Principal Deposited: ${principal}\n` +
+        `• Total Interest Earned: ${interest}\n` +
+        `• Total Growth Multiplier: ${mult}\n` +
+        `Calculated via OmniCalc Hub.`;
+
+      navigator.clipboard.writeText(summary).then(() => {
+        showToast('Savings projection copied to clipboard!');
+      }).catch(() => {
+        showToast('Copied projection!');
+      });
+    }
+
+    /* -------------------------------------------------------------
+       5. UPI & PHONEPE DIRECT INTEGRATION MODAL LOGIC
+    -------------------------------------------------------------- */
+    const coffeeModal = document.getElementById('coffeeModal');
+    const upiPayDirectLink = document.getElementById('upiPayDirectLink');
+    const upiPayBtnText = document.getElementById('upiPayBtnText');
+    const upiQrCodeImg = document.getElementById('upiQrCodeImg');
+    const displayUpiIdText = document.getElementById('displayUpiIdText');
+
+    displayUpiIdText.textContent = MONETIZATION_CONFIG.upiVpa;
+
+    function buildUpiUrl(amount) {
+      const note = encodeURIComponent('OmniCalc Hub Support');
+      const pn = encodeURIComponent(MONETIZATION_CONFIG.payeeName);
+      return `upi://pay?pa=${MONETIZATION_CONFIG.upiVpa}&pn=${pn}&am=${amount}&cu=INR&tn=${note}`;
+    }
+
+    function openCoffeeModal() {
+      updateUpiPaymentState(selectedDonationAmount);
+      coffeeModal.classList.add('open');
+    }
+
+    function closeCoffeeModal(e) {
+      if (!e || e.target === coffeeModal) {
+        coffeeModal.classList.remove('open');
+      }
+    }
+
+    function selectDonationTier(cardEl, amountInr, displayLabel) {
+      document.querySelectorAll('.tier-card').forEach(c => c.classList.remove('selected'));
+      cardEl.classList.add('selected');
+      selectedDonationAmount = amountInr;
+      updateUpiPaymentState(amountInr);
+    }
+
+    function updateUpiPaymentState(amount) {
+      const upiUrl = buildUpiUrl(amount);
+      upiPayDirectLink.href = upiUrl;
+      upiPayBtnText.textContent = `Pay ₹${amount} via UPI App`;
+
+      // Update QR code dynamically
+      upiQrCodeImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(upiUrl)}`;
+    }
+
+    function copyUpiId() {
+      const upiVpa = MONETIZATION_CONFIG.upiVpa;
+      navigator.clipboard.writeText(upiVpa).then(() => {
+        const copyBtn = document.getElementById('copyUpiBtn');
+        const origHTML = copyBtn.innerHTML;
+        copyBtn.innerHTML = `
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          Copied!
+        `;
+        copyBtn.style.borderColor = '#10b981';
+        copyBtn.style.color = '#10b981';
+        showToast(`UPI ID ${upiVpa} copied to clipboard!`);
+        setTimeout(() => {
+          copyBtn.innerHTML = origHTML;
+          copyBtn.style.borderColor = '';
+          copyBtn.style.color = '';
+        }, 2500);
+      }).catch(() => {
+        showToast('UPI ID: ' + upiVpa);
+      });
+    }
+
+    /* -------------------------------------------------------------
+       6. AFFILIATE SIDEBAR FILTER
+    -------------------------------------------------------------- */
+    function filterAffiliateProducts(category, btnEl) {
+      document.querySelectorAll('.aff-filter-chip').forEach(c => c.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+
+      const items = document.querySelectorAll('.aff-item-card');
+      items.forEach(item => {
+        const itemCat = item.getAttribute('data-category');
+        if (category === 'all' || itemCat === category) {
+          item.style.display = 'flex';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    }
+
+    /* -------------------------------------------------------------
+       7. LEGAL COMPLIANCE MODAL (AdSense Verification)
+    -------------------------------------------------------------- */
+    const legalModal = document.getElementById('legalModal');
+
+    function openLegalModal(tabId = 'privacy') {
+      legalModal.classList.add('open');
+      switchLegalTab(tabId);
+    }
+
+    function closeLegalModal(e) {
+      if (!e || e.target === legalModal) {
+        legalModal.classList.remove('open');
+      }
+    }
+
+    function switchLegalTab(tabId) {
+      document.querySelectorAll('.legal-tab-btn').forEach(btn => {
+        const isActive = btn.getAttribute('data-tab') === tabId;
+        btn.classList.toggle('active', isActive);
+      });
+
+      document.querySelectorAll('.legal-tab-pane').forEach(pane => {
+        pane.classList.toggle('active', pane.id === `legal-pane-${tabId}`);
+      });
+    }
+
+    // Close Modals on Escape Key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (coffeeModal.classList.contains('open')) closeCoffeeModal();
+        if (legalModal.classList.contains('open')) closeLegalModal();
+      }
+    });
+
+    /* -------------------------------------------------------------
+       INITIAL RUN
+    -------------------------------------------------------------- */
+    updateHeightInFeet();
+    changeGlobalCurrency(activeGlobalCurrency, true);
+    calcFreelance();
+    calcFitness();
+    calcSavings();
+    updateUpiPaymentState(100);
+    runCurrencyConversion();
+  </script>
+</body>
+</html>
